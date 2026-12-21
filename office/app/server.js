@@ -91,7 +91,7 @@ function studioName() { // from office/business.md, so nobody's name lives in th
 // ---------- Claude CLI status ----------
 let cli = { found: false, loggedIn: false, checked: 0 };
 function checkCli() {
-  execFile('claude', ['auth', 'status'], { shell: true, timeout: 15000, windowsHide: true }, (err, out) => {
+  execFile('claude auth status', { shell: true, timeout: 15000, windowsHide: true }, (err, out) => {
     try { const j = JSON.parse(out); cli = { found: true, loggedIn: !!j.loggedIn, method: j.authMethod, checked: Date.now() }; }
     catch { cli = { found: !err, loggedIn: false, checked: Date.now() }; }
     broadcast({ ev: 'cli', ...cli });

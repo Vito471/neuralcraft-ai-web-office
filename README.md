@@ -147,8 +147,8 @@ has no packages to install.
 
 1. **Get the code.**
    ```
-   git clone <this repository's URL>
-   cd ai-web-office
+   git clone https://github.com/Vito471/neuralcraft-ai-web-office.git
+   cd neuralcraft-ai-web-office
    ```
 2. **Create the local model** (about 6 GB to download):
    ```
