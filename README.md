@@ -8,6 +8,7 @@
 
 <p align="center">
   <img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-blue">
+  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-informational">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
   <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-green">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-success">
@@ -35,6 +36,7 @@
 - [Folder layout](#folder-layout)
 - [Privacy and your data](#privacy-and-your-data)
 - [The rules the office keeps](#the-rules-the-office-keeps)
+- [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [Licence](#licence)
@@ -158,8 +160,9 @@ has no packages to install.
 3. **Set up your studio.** Enter your studio name, your name, email, languages and currency. This only writes to
    `office/business.md` on your PC:
    ```
-   node office/app/setup.js
+   npm run setup
    ```
+   (or `node office/app/setup.js`; there is nothing to install with npm, the scripts are only shortcuts)
 4. **Finish your profile.** Open `office/business.md` and set your prices, your payment method and the kinds of
    businesses you want to work with.
 
@@ -167,7 +170,9 @@ has no packages to install.
 
 - **Windows:** double-click `Start AI Office.cmd`. On the very first start it asks the setup questions, then opens
   the office in its own window.
-- **macOS / Linux / any system:** run `node office/app/server.js` and open http://127.0.0.1:4747.
+- **macOS / Linux:** run `./start.sh`. It asks the setup questions on the first run, starts the office and opens
+  your browser.
+- **Any system:** run `npm start` (or `node office/app/server.js`) and open http://127.0.0.1:4747.
 
 You arrive over Central Park and fly in through the window.
 
@@ -240,6 +245,22 @@ You arrive over Central Park and fly in through the window.
 
 The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| **"Office already running on port 4747"** | The office is already open: go to http://127.0.0.1:4747. To use another port, set `OFFICE_PORT` (for example `OFFICE_PORT=4800 npm start`). |
+| **The "Free local" chip is red / jobs do nothing** | Start Ollama, then check that `ollama list` shows `office-brain`. If not, repeat install step 2. |
+| **Jobs are very slow** | The local model runs on your graphics card. With less than 8 GB of video memory it falls back to the processor, which is much slower. Close other heavy programs, or switch to the cloud brain for big jobs. |
+| **"Claude not signed in"** | Only needed for the optional cloud brain. In free mode you can ignore it. To sign in, run `claude` once in a terminal. |
+| **"Profile: N fields to fill"** | Open `office/business.md` and fill in every `[...]`: prices, payment method, business types. |
+| **The site tester cannot find a browser** | Install Google Chrome (or use Microsoft Edge on Windows). |
+| **The 3D office stutters** | Press **V** for the simple 2D view, or **H** to hide the panels. The frame rate also dips while the local model is thinking. |
+| **Start again from zero** | Delete `office/business.md`, `memory.md`, `leads.csv` and `log.md` and the folders in `clients/` (except the sample), then run setup again. They are rebuilt from `office/starter/`. |
+
+Training and checks from the command line: `npm run train`, `npm run exam`, `npm run test-site -- <site folder>`,
+`npm run design-check -- <site folder>`.
+
 ## Roadmap
 
 ### Done
@@ -264,7 +285,7 @@ The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 
 ### Next
 
-- [ ] One-click launchers for macOS and Linux
+- [ ] A tested one-click app for macOS and Linux (today: `start.sh`)
 - [ ] Invoices with VAT notes, local date formats and late-payment terms
 - [ ] More languages for client sites and replies
 - [ ] A WordPress path for clients who want to edit their own site
@@ -280,7 +301,8 @@ to a fully permissive open licence (see below).
 ## Contributing
 
 Improvements are very welcome: better agent rules, new training lessons, fixes to checks, new features.
-Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first, then open an issue or a pull request. Use made-up
+Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first, then open an issue or a pull request. Security problems:
+see [`SECURITY.md`](SECURITY.md). Changes per version: [`CHANGELOG.md`](CHANGELOG.md). Use made-up
 businesses in examples and never include real client details.
 
 ## Licence

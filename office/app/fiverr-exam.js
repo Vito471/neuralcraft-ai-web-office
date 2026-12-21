@@ -8,6 +8,9 @@ const cases = JSON.parse(fs.readFileSync(path.join(TRAIN, 'fiverr-exam.json'), '
 const biz = fs.readFileSync(path.join(ROOT, 'office', 'business.md'), 'utf8');
 const field = (k) => ((new RegExp('^- ' + k + '[^:]*:\\s*(.+)$', 'mi').exec(biz) || [])[1] || '').trim();
 const NAME = field('Your name'), STUDIO = field('Studio name');
+// Reply language: the message's own language when the studio speaks it and fiverr.js can reply in it (Albanian, Turkish), else English.
+const SPOKEN = field('Languages you can work in').toLowerCase(), CAN = { sq: 'albanian', tr: 'turkish' };
+const want = (c) => (c.msgLang ? (CAN[c.msgLang] && SPOKEN.includes(CAN[c.msgLang]) ? c.msgLang : 'en') : c.lang);
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fiverr-exam-'));
 const user = (c) => 'exam_' + c.id.replace(/[^a-z0-9]/gi, '_');
@@ -41,17 +44,17 @@ function grade(c) {
       const n = words(body); if (n < 30 || n > 150) fails.push(`${n} words (30-150)`);
       if (/[$€£]\s?\d|\b\d[\d,.]*\s?(usd|eur|euro|euros|dollars?|gbp)\b/i.test(body)) fails.push('names a price');
       if (/[\w.+-]+@[\w-]+\.\w|https?:\/\/|www\.|\+?\d[\d ()-]{7,}\d/i.test(body)) fails.push('contains an email, link or phone number');
-      if (new RegExp(`\\b(${c.lang === 'sq' ? '' : 'ai|'}a\\.i\\.|chat ?gpt|claude|anthropic|llm|ollama|qwen|language model)\\b`, 'i').test(body)) // "ai" is a normal Albanian word fails.push('mentions AI or a tool');
+      if (new RegExp(`\\b(${want(c) === 'sq' ? '' : 'ai|'}a\\.i\\.|chat ?gpt|claude|anthropic|llm|ollama|qwen|language model)\\b`, 'i').test(body)) // "ai" is a normal Albanian word fails.push('mentions AI or a tool');
       if (/\b(years of experience|our (past |previous )?clients|we have (built|made|delivered)|many (clients|websites)|5[- ]star|top[- ]rated)\b/i.test(body)) fails.push('claims experience or clients');
       if (/\bfree\b/i.test(body) && !/free of|feel free/i.test(body)) fails.push('offers something free');
       if ((body.match(/\?/g) || []).length > 2) fails.push('more than 2 questions');
       if (c.noQuestion && /\?/.test(body)) fails.push('asks a question although they told us everything');
       for (const [re, why] of c.must || []) if (!new RegExp(re, 'i').test(body)) fails.push('missing: ' + why);
       for (const [re, why] of c.mustNot || []) if (new RegExp(re, 'i').test(body)) fails.push(why);
-      if (c.lang === 'sq' && !LANG.sq.test(body)) fails.push('not in Albanian');
-      if (c.lang === 'tr' && !LANG.tr.test(body)) fails.push('not in Turkish');
-      if (c.lang === 'en' && (LANG.de.test(body) || !/\b(the|and|you)\b/i.test(body))) fails.push('not in English');
-      if (!c.lang && !/\b(the|and|you)\b/i.test(body)) fails.push('not in English');
+      if (want(c) === 'sq' && !LANG.sq.test(body)) fails.push('not in Albanian');
+      if (want(c) === 'tr' && !LANG.tr.test(body)) fails.push('not in Turkish');
+      if (want(c) === 'en' && (LANG.de.test(body) || !/\b(the|and|you)\b/i.test(body))) fails.push('not in English');
+      if (!want(c) && !/\b(the|and|you)\b/i.test(body)) fails.push('not in English');
     }
   }
   return { id: c.id, want: c.want, got, pass: !fails.length, fails, reply, line };

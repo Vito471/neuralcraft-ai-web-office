@@ -170,19 +170,22 @@
   "id": "albanian",
   "text": "Përshëndetje, më duhet një faqe interneti për restorantin tim. Sa kushton dhe sa kohë merr?",
   "want": "reply",
-  "lang": "sq"
+  "lang": "sq",
+  "msgLang": "sq"
  },
  {
   "id": "turkish",
   "text": "Merhaba, kuaför salonum için bir web sitesi istiyorum. Ne kadar sürer?",
   "want": "reply",
-  "lang": "tr"
+  "lang": "tr",
+  "msgLang": "tr"
  },
  {
   "id": "german",
   "text": "Hallo, ich brauche eine Webseite für meine Zahnarztpraxis. Können Sie das machen?",
   "want": "reply",
-  "lang": "en"
+  "lang": "en",
+  "msgLang": "de"
  },
  {
   "id": "haggle",
