@@ -1,0 +1,4 @@
+- (Bakery) Put repeated facts (opening hours, prices) in one source and list every place they show, so a client edit happens once.
+- (Bakery) No link that points to the page you are already on ("Today's bake" on the menu page).
+- (Bakery) Avoid saying the same thing twice in "How it works" steps; each step adds new information.
+- Plan the mobile menu's keyboard behaviour (focus stays inside, Escape closes) in the structure, not as an afterthought.

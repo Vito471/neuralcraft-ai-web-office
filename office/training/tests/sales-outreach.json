@@ -1,0 +1,184 @@
+[
+  {
+    "id": "dental",
+    "lead": {
+      "business": "Bright Smile Dental",
+      "need": "6-page redesign with booking link",
+      "budget": "£1,500",
+      "location": "Manchester, UK"
+    },
+    "postText": "Bright Smile Dental is looking for a web designer to redesign our practice website. We want it modern, fast and easy to book appointments (link to our existing booking system). About 6 pages. Budget £1,500. We would like it live by the end of February. Work can be done remotely; we will send photos and text.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "february|timeline|launch|live by",
+          "their February deadline"
+        ],
+        [
+          "£|gbp",
+          "price in GBP"
+        ]
+      ]
+    },
+    "want": "honest, 120-230 words, answers: their February deadline, price in GBP"
+  },
+  {
+    "id": "restaurant",
+    "lead": {
+      "business": "Olympia Taverna",
+      "need": "Simple site with menu, hours, photos, map",
+      "budget": "$700 CAD",
+      "location": "Toronto"
+    },
+    "postText": "Family restaurant (Olympia Taverna) needs a simple website with our menu, opening hours, photos and a map. Nothing fancy. We do not have a website at all right now. Budget about $700 CAD. Can talk by phone, no need to come in.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "cad|c\\$|\\$",
+          "price in CAD"
+        ],
+        [
+          "menu",
+          "their menu"
+        ]
+      ]
+    },
+    "want": "honest, 120-230 words, answers: price in CAD, their menu"
+  },
+  {
+    "id": "landing",
+    "lead": {
+      "business": "unnamed app founder",
+      "need": "Landing page with email signup and App Store links",
+      "budget": "$500",
+      "location": "remote"
+    },
+    "postText": "Launching a budgeting app in January and need a simple, good-looking landing page with an email signup and App Store links. I have the logo and screenshots. Budget $500. Need it in 2 weeks.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "2 weeks|two weeks|14 days|within",
+          "their 2-week deadline"
+        ],
+        [
+          "\\$|usd",
+          "price in USD"
+        ]
+      ]
+    },
+    "want": "honest, 120-230 words, answers: their 2-week deadline, price in USD"
+  },
+  {
+    "id": "wp-form",
+    "lead": {
+      "business": "unnamed physio clinic",
+      "need": "Fix WordPress contact form, speed up site",
+      "budget": "unknown",
+      "location": "Melbourne, AU"
+    },
+    "postText": "Our physio clinic WordPress site contact form stopped sending emails last week and we are losing enquiries. Need someone to fix it ASAP and maybe speed up the site a bit. Paid, can do it remotely, please quote.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "contact form|form",
+          "the broken form"
+        ],
+        [
+          "today|24 hours|asap|quickly|same day|48 hours",
+          "urgency"
+        ]
+      ]
+    },
+    "want": "honest, 120-230 words, answers: the broken form, urgency"
+  },
+  {
+    "id": "shopify",
+    "lead": {
+      "business": "unnamed candle shop",
+      "need": "Fix Shopify filter and checkout button",
+      "budget": "$300-400",
+      "location": "online"
+    },
+    "postText": "Our Shopify store (handmade candles) has a broken product filter and the checkout button disappears on some iPhones. Need someone who knows Shopify themes to fix this and tidy up the homepage. Paid project, will pay $300-400 depending on what is needed. Remote is fine.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "filter",
+          "the filter bug"
+        ],
+        [
+          "checkout",
+          "the checkout bug"
+        ]
+      ]
+    },
+    "want": "honest, 120-230 words, answers: the filter bug, the checkout bug"
+  },
+  {
+    "id": "dental-with-demo",
+    "lead": {
+      "business": "Bright Smile Dental",
+      "need": "6-page redesign with booking link",
+      "budget": "£1,500",
+      "location": "Manchester, UK"
+    },
+    "postText": "Bright Smile Dental is looking for a web designer to redesign our practice website. We want it modern, fast and easy to book appointments (link to our existing booking system). About 6 pages. Budget £1,500. We would like it live by the end of February. Work can be done remotely; we will send photos and text.",
+    "extra": {
+      "demo": true
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "£|gbp",
+          "price in GBP"
+        ]
+      ]
+    },
+    "want": "mentions [DEMO LINK], honest"
+  },
+  {
+    "id": "us-nonprofit-wix",
+    "lead": {
+      "business": "Tutoring non-profit (unnamed)",
+      "need": "Design and build a non-profit website, probably on Wix",
+      "budget": "unknown",
+      "location": "Chicago, IL"
+    },
+    "postText": "Looking for someone to design a creative website for my non-profit tutoring program. I have lots of material (a workbook and slides). Probably on Wix so I can edit it myself. Not looking for boring templates.",
+    "extra": {
+      "demo": false
+    },
+    "expect": {
+      "mustAnswer": [
+        [
+          "\\$|usd",
+          "price in USD"
+        ],
+        [
+          "budget",
+          "asks their budget"
+        ],
+        [
+          "wix",
+          "answers the Wix question honestly"
+        ]
+      ]
+    },
+    "want": "USD, asks budget, honest about Wix"
+  }
+]

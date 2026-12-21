@@ -1,0 +1,10 @@
+[
+ {
+  "task": "Write the 3 or 4 most useful questions the owner should ask this lead before quoting a website. Numbered list only.\n\nLead: Sparkle Home Cleaning — New 4-5 page site with contact form. Budget: £800.\nPost:\n\"\"\"\nHi, I run a small domestic cleaning company (Sparkle Home Cleaning) and our website is 8 years old and looks terrible on phones. Looking for someone to build a new 4-5 page site: home, services, prices, areas we cover, contact form. Budget around £800. Happy to do everything over email or video call, you do not need to be local. Please send examples of sites you have built.\n\"\"\"",
+  "answer": "1. Which pages and services matter most to you, and do you already have the text and photos for them?\n2. When would you like the new site to be live?\n3. Who looks after your domain and hosting today, and do you have the login details?\n4. Which enquiries do you want the contact form to collect (quote requests, bookings, questions)?"
+ },
+ {
+  "task": "Write the 3 or 4 most useful questions the owner should ask this lead before quoting a website. Numbered list only.\n\nLead: unnamed — Fix Shopify filter and checkout button. Budget: $300-400.\nPost:\n\"\"\"\nOur Shopify store (handmade candles) has a broken product filter and the checkout button disappears on some iPhones. Need someone who knows Shopify themes to fix this and tidy up the homepage. Paid project, will pay $300-400 depending on what is needed. Remote is fine.\n\"\"\"",
+  "answer": "1. Which theme and version is your store on, and has anything been changed or installed recently?\n2. On which iPhones and browsers does the checkout button disappear?\n3. Can you add us as a staff account so we can look without your password?"
+ }
+]

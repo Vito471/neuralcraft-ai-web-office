@@ -1,0 +1,6 @@
+- (Bakery invoice) A 7-day due date landed on 25 December: move due dates off weekends and public holidays (25-26 Dec, 1 Jan) to the next working day.
+- Practice invoices use PRACTICE-INV numbers so the real INV-YYYY-NNN sequence stays clean.
+- The payment line is copied exactly from business.md; never write account, card or bank numbers.
+- If business.md leaves the registration number as a placeholder, leave the line out; don't invent tax or VAT statements, flag the question for the owner instead.
+- Add a signature block and the client's contact name line.
+- The invoice currency is ALWAYS the project's currency given in the task (GBP stays GBP, USD stays USD). EUR is only the studio's default for quotes, never a reason to change an invoice's currency.

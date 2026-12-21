@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "office", "runtimeExecutable": "node", "runtimeArgs": ["office/app/server.js"], "port": 4747 },
+    { "name": "sample-site", "runtimeExecutable": "npx", "runtimeArgs": ["--yes", "serve", "clients/_sample-northgate-plumbing/site", "-l", "5173"], "port": 5173 }
+  ]
+}

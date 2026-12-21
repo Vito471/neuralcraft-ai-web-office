@@ -1,0 +1,2 @@
+- (leads.csv) An unquoted comma in next_action shifted a row's columns, so "folder" held a sentence. Always write leads.csv through the CSV helper (quotes cells with commas), never by hand.
+- Practice projects use ids starting with P- and must never be counted as real pipeline or revenue.

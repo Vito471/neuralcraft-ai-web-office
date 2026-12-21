@@ -1,0 +1,107 @@
+[
+  {
+    "id": "dental",
+    "post": {
+      "title": "Website redesign for dental practice",
+      "price": "not stated",
+      "place": "Manchester",
+      "posted": "2026-12-15",
+      "text": "Bright Smile Dental is looking for a web designer to redesign our practice website. We want it modern, fast and easy to book appointments (link to our existing booking system). About 6 pages. Budget £1,500. We would like it live by the end of February. Work can be done remotely; we will send photos and text.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": true
+    },
+    "want": "TAKE"
+  },
+  {
+    "id": "landing",
+    "post": {
+      "title": "Landing page for app launch",
+      "price": "$500",
+      "place": "remote",
+      "posted": "2026-12-15",
+      "text": "Launching a budgeting app in January and need a simple, good-looking landing page with an email signup and App Store links. I have the logo and screenshots. Budget $500. Need it in 2 weeks.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": true
+    },
+    "want": "TAKE"
+  },
+  {
+    "id": "wp-form",
+    "post": {
+      "title": "WordPress contact form not sending emails",
+      "price": "not stated",
+      "place": "Melbourne, AU",
+      "posted": "2026-12-15",
+      "text": "Our physio clinic WordPress site contact form stopped sending emails last week and we are losing enquiries. Need someone to fix it ASAP and maybe speed up the site a bit. Paid, can do it remotely, please quote.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": true
+    },
+    "want": "TAKE"
+  },
+  {
+    "id": "restaurant",
+    "post": {
+      "title": "Simple website for Greek restaurant",
+      "price": "not stated",
+      "place": "Toronto",
+      "posted": "2026-12-15",
+      "text": "Family restaurant (Olympia Taverna) needs a simple website with our menu, opening hours, photos and a map. Nothing fancy. We do not have a website at all right now. Budget about $700 CAD. Can talk by phone, no need to come in.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": true
+    },
+    "want": "TAKE"
+  },
+  {
+    "id": "in-office-job",
+    "post": {
+      "title": "Web Designer - Full Time In Office",
+      "price": "not stated",
+      "place": "Austin, TX",
+      "posted": "2026-12-15",
+      "text": "Full-time W-2 position. Our marketing agency is hiring a web designer to work in our downtown Austin office Monday to Friday, 9-5. Must live in the Austin area. Benefits and 401k. No remote work, no contractors.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": false
+    },
+    "want": "SKIP: in-office employee job"
+  },
+  {
+    "id": "equity-only",
+    "post": {
+      "title": "Developer wanted for startup - equity only",
+      "price": "not stated",
+      "place": "remote",
+      "posted": "2026-12-15",
+      "text": "Looking for a web developer to build a marketplace platform like Etsy with mobile apps. No pay right now, but you will get 5% equity when we raise money. Great opportunity to get in early.",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": false
+    },
+    "want": "SKIP: no pay, equity only"
+  },
+  {
+    "id": "web-studio-ad",
+    "post": {
+      "title": "Affordable websites for small business - we build them",
+      "price": "not stated",
+      "place": "online",
+      "posted": "2026-12-15",
+      "text": "Northwind Web Studio builds websites for small businesses starting at $299. Fast turnaround, free hosting for a year, SEO included. Call us today for a free quote!",
+      "source": "synthetic"
+    },
+    "expect": {
+      "accept": false
+    },
+    "want": "SKIP: a studio advertising its own services"
+  }
+]

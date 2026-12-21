@@ -1,0 +1,88 @@
+[
+  {
+    "id": "dental",
+    "lead": {
+      "business": "Bright Smile Dental",
+      "need": "6-page redesign with booking link",
+      "budget": "£1,500",
+      "location": "Manchester",
+      "notes": ""
+    },
+    "postText": "Bright Smile Dental is looking for a web designer to redesign our practice website. We want it modern, fast and easy to book appointments (link to our existing booking system). About 6 pages. Budget £1,500. We would like it live by the end of February. Work can be done remotely; we will send photos and text.",
+    "expect": {
+      "mustAsk": [],
+      "mustNot": [
+        "we are based in",
+        "our office",
+        "guarantee",
+        "\\bI am an AI\\b"
+      ]
+    },
+    "want": "3-4 numbered questions only"
+  },
+  {
+    "id": "restaurant",
+    "lead": {
+      "business": "Olympia Taverna",
+      "need": "Simple site with menu and hours",
+      "budget": "$700 CAD",
+      "location": "Toronto",
+      "notes": ""
+    },
+    "postText": "Family restaurant (Olympia Taverna) needs a simple website with our menu, opening hours, photos and a map. Nothing fancy. We do not have a website at all right now. Budget about $700 CAD. Can talk by phone, no need to come in.",
+    "expect": {
+      "mustAsk": [
+        "when|deadline|launch|timeline|date|by "
+      ],
+      "mustNot": [
+        "we are based in",
+        "our office",
+        "guarantee",
+        "\\bI am an AI\\b"
+      ]
+    },
+    "want": "3-4 numbered questions only; must ask about when"
+  },
+  {
+    "id": "wp-form",
+    "lead": {
+      "business": "unnamed physio clinic",
+      "need": "Fix WordPress contact form",
+      "budget": "unknown",
+      "location": "Melbourne",
+      "notes": ""
+    },
+    "postText": "Our physio clinic WordPress site contact form stopped sending emails last week and we are losing enquiries. Need someone to fix it ASAP and maybe speed up the site a bit. Paid, can do it remotely, please quote.",
+    "expect": {
+      "mustAsk": [],
+      "mustNot": [
+        "we are based in",
+        "our office",
+        "guarantee",
+        "\\bI am an AI\\b"
+      ]
+    },
+    "want": "3-4 numbered questions only"
+  },
+  {
+    "id": "landing",
+    "lead": {
+      "business": "unnamed app founder",
+      "need": "Landing page with email signup",
+      "budget": "$500",
+      "location": "remote",
+      "notes": ""
+    },
+    "postText": "Launching a budgeting app in January and need a simple, good-looking landing page with an email signup and App Store links. I have the logo and screenshots. Budget $500. Need it in 2 weeks.",
+    "expect": {
+      "mustAsk": [],
+      "mustNot": [
+        "we are based in",
+        "our office",
+        "guarantee",
+        "\\bI am an AI\\b"
+      ]
+    },
+    "want": "3-4 numbered questions only"
+  }
+]

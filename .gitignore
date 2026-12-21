@@ -1,0 +1,30 @@
+# Your studio's private records: they live on your PC only.
+office/business.md
+office/memory.md
+office/leads.csv
+office/log.md
+office/app/data/
+office/training/results/
+office/training/history.jsonl
+office/studio/
+clients/*
+!clients/_sample-northgate-plumbing/
+
+# Music you add yourself
+Music/*
+!Music/README.md
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# System files
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Marker left by the release builder
+.release-build

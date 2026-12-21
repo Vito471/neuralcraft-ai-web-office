@@ -1,0 +1,3 @@
+- (Bakery) The audit stopped half-way when the usage window ran out and its findings were lost. Write qa/accessibility.md AS YOU GO, one finding at a time, starting with axe results.
+- Check the open mobile menu first: focus must stay inside (inert on the rest) and the toggle must say Open/Close.
+- Orange accent text on dark brown backgrounds: compute contrast from the oklch tokens, don't eyeball it.

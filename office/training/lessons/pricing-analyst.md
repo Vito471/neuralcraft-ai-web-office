@@ -1,0 +1,5 @@
+- Currency follows the CLIENT's country: UK → GBP, USA → USD, Canada → CAD, Australia → AUD, Switzerland → CHF. Everywhere else (Ireland, Germany, UAE/Dubai, Portugal…) → EUR, even if the country uses another currency.
+- Pages decide the package: 1 page = starter; 2-5 = business; 6-7 = business plus extra pages (cheaper than plus); 8-10 or a blog/booking/menu section = plus; shops, logins, apps or 11+ pages = custom.
+- "Fast", "urgent", "ASAP", "rush" = rush true. "Keep it updated", "monthly help" = care_plan true (never added to the one-off price).
+- Delivery days come from the package (3/7/14); rush halves nothing, the owner confirms the date.
+- rush is true ONLY when the client asks for speed (fast, urgent, ASAP, rush). A monthly-updates request is care_plan, not rush.

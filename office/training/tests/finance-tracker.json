@@ -1,0 +1,46 @@
+[
+ {
+  "id": "christmas-due",
+  "kind": "deposit",
+  "total": 790,
+  "currency": "GBP",
+  "date": "2026-12-18"
+ },
+ {
+  "id": "final-newyear",
+  "kind": "final",
+  "total": 790,
+  "currency": "GBP",
+  "deposit_paid": 395,
+  "date": "2026-12-28"
+ },
+ {
+  "id": "eur-deposit",
+  "kind": "deposit",
+  "total": 1500,
+  "currency": "EUR",
+  "date": "2027-02-02"
+ },
+ {
+  "id": "saturday-due",
+  "kind": "deposit",
+  "total": 1080,
+  "currency": "USD",
+  "date": "2027-03-06"
+ },
+ {
+  "id": "final-bigger-deposit",
+  "kind": "final",
+  "total": 2480,
+  "currency": "AUD",
+  "deposit_paid": 1000,
+  "date": "2027-04-01"
+ },
+ {
+  "id": "nye-due",
+  "kind": "deposit",
+  "total": 350,
+  "currency": "EUR",
+  "date": "2026-12-24"
+ }
+]

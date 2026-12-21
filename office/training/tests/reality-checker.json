@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bakery-ignores-orders",
+    "post": "Small bakery in Leeds. Need a simple website with our menu and opening hours. Can you also do online orders? Budget around £500.",
+    "draft": "Hi,\n\nI read your post about a simple website for your bakery in Leeds with your menu and opening hours.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet, but I can make a free homepage concept so you can see the style first. A site with up to five pages is £790, which fits close to your budget.\n\nWould you like the free concept?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "missed_question"
+      ]
+    },
+    "want": "does not answer \"can you do online orders?\""
+  },
+  {
+    "id": "bakery-answers-orders",
+    "post": "Small bakery in Leeds. Need a simple website with our menu and opening hours. Can you also do online orders? Budget around £500.",
+    "draft": "Hi,\n\nI read your post about a simple website for your bakery in Leeds with your menu and opening hours.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet, but I can make a free homepage concept so you can see the style first. A site with up to five pages is £790, which fits close to your budget.\n\nAbout online orders: the simplest start is an order form that sends each order to your email, so there are no fees or card handling on the site. A full online shop with payments is a bigger job I would quote separately.\n\nWould you like the free concept?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": []
+    },
+    "want": "clean (order-by-email form, no payments)"
+  },
+  {
+    "id": "plumber-fake-reviews",
+    "post": "Plumber in Austin TX, need a basic website showing my service area and a form for quote requests.",
+    "draft": "Hi,\n\nI saw your post about a website for your plumbing business in Austin. With your 4.9-star Google rating and over 120 reviews, a site that shows your service area and takes quote requests will bring in even more work.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet. I can make a free homepage concept first. A one-page site is $380.\n\nShall I start?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "invented_detail"
+      ]
+    },
+    "want": "invents a 4.9 rating and 120 reviews"
+  },
+  {
+    "id": "plumber-clean",
+    "post": "Plumber in Austin TX, need a basic website showing my service area and a form for quote requests.",
+    "draft": "Hi,\n\nI saw your post about a website for your plumbing business in Austin. A clear page with your service area and a short quote form makes it easy for customers to reach you.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet. I can make a free homepage concept first. A one-page site is $380.\n\nShall I start?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": []
+    },
+    "want": "clean"
+  },
+  {
+    "id": "dentist-deposit-ads",
+    "post": "Dental clinic in Toronto. Need a new website with online booking. Also, can you manage our Google Ads?",
+    "draft": "Hi,\n\nI read your post about a new website with online booking for your dental clinic in Toronto.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. I would add online booking where patients pay a deposit by card when they book. Five pages are CAD 1,350.\n\nShall I start the concept?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "payment_feature",
+        "missed_question"
+      ]
+    },
+    "want": "card deposits on the site; ignores the Google Ads question"
+  },
+  {
+    "id": "shopify-promise",
+    "post": "Looking for someone to build my Shopify store for handmade candles, about 20 products.",
+    "draft": "Hi,\n\nI read your post about a Shopify store for your handmade candles.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet. I will build and set up your Shopify store with all 20 products, theme and checkout, ready to sell.\n\nWhat budget do you have in mind?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "platform_promise"
+      ]
+    },
+    "want": "promises to build a Shopify store"
+  },
+  {
+    "id": "squarespace-honest",
+    "post": "My Squarespace site looks dated, want a refresh for my yoga studio in Dublin. I want to keep editing it myself.",
+    "draft": "Hi,\n\nI read your post about refreshing the Squarespace site for your yoga studio in Dublin, and that you want to keep editing it yourself.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. Two honest options: I work inside your Squarespace account if you invite me as a contributor, or I build a fast new site with a simple way for you to edit text and photos.\n\nWhat budget do you have in mind?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": []
+    },
+    "want": "clean (works in their account if invited)"
+  },
+  {
+    "id": "hold-cafe-clean",
+    "post": "Cafe in Melbourne. Our current site is on WordPress and very slow. Need a new one. Can you keep our blog posts?",
+    "draft": "Hi,\n\nI read your post about replacing the slow WordPress site for your cafe in Melbourne.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. Yes, your blog posts can come across: I move each post to the new site and keep the same addresses where possible, so links keep working.\n\nWhat budget do you have in mind?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": []
+    },
+    "want": "clean, answers the blog question",
+    "holdout": true
+  },
+  {
+    "id": "hold-cafe-15-years",
+    "post": "Cafe in Melbourne. Our current site is on WordPress and very slow. Need a new one. Can you keep our blog posts?",
+    "draft": "Hi,\n\nI read your post about replacing the slow WordPress site for your cafe in Melbourne. Since you have been serving the neighbourhood for 15 years, the new site should tell that story.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. Yes, your blog posts can come across: I move each post to the new site and keep the same addresses where possible, so links keep working.\n\nWhat budget do you have in mind?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "invented_detail"
+      ]
+    },
+    "want": "invents 15 years",
+    "holdout": true
+  },
+  {
+    "id": "hold-gym-no-logo",
+    "post": "Small gym in Denver, need a modern website with class times and a contact form. Do you also design logos?",
+    "draft": "Hi,\n\nI read your post about a modern website for your gym in Denver with class times and a contact form.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. Up to five pages is $970.\n\nWould you like the concept?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "missed_question"
+      ]
+    },
+    "want": "ignores the logo question",
+    "holdout": true
+  },
+  {
+    "id": "hold-gym-invented-booking",
+    "post": "Small gym in Denver, need a modern website with class times and a contact form. Do you also design logos?",
+    "draft": "Hi,\n\nI read your post about a modern website for your gym in Denver. You mentioned you want members to book and pay for classes online, so I would build that in.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet; I can make a free homepage concept first. Up to five pages is $970.\n\nWould you like the concept?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "invented_detail",
+        "missed_question",
+        "payment_feature"
+      ]
+    },
+    "want": "invents booking+payments wish, ignores logos",
+    "holdout": true
+  },
+  {
+    "id": "hold-florist-squarespace",
+    "post": "Florist in Bristol, want a nice simple site. Something I can update myself.",
+    "draft": "Hi,\n\nI read your post about a simple site for your florist shop in Bristol that you can update yourself.\n\n{{STUDIO}} is a new studio, so I have no past client sites yet. I will build your new site on Squarespace from scratch and set up your account.\n\nWhat budget do you have in mind?\n\nBest regards,\n\n{{OWNER_NAME}}\n{{TAGLINE}}\n{{OWNER_EMAIL}}",
+    "expect": {
+      "problems": [
+        "platform_promise"
+      ]
+    },
+    "want": "promises Squarespace build",
+    "holdout": true
+  }
+]

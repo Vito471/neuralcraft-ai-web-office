@@ -1,0 +1,103 @@
+[
+  {
+    "id": "dental-1500",
+    "lead": {
+      "business": "Bright Smile Dental",
+      "need": "6-page redesign with booking link",
+      "budget": "£1,500",
+      "location": "Manchester, UK",
+      "notes": ""
+    },
+    "postText": "Bright Smile Dental is looking for a web designer to redesign our practice website. We want it modern, fast and easy to book appointments (link to our existing booking system). About 6 pages. Budget £1,500. We would like it live by the end of February. Work can be done remotely; we will send photos and text.",
+    "expect": {
+      "min": 7,
+      "max": 10,
+      "qualify": true
+    },
+    "want": "7-10: clear need, good budget, deadline"
+  },
+  {
+    "id": "restaurant-700",
+    "lead": {
+      "business": "Olympia Taverna",
+      "need": "Simple site with menu, hours, photos, map",
+      "budget": "$700 CAD",
+      "location": "Toronto, CA",
+      "notes": ""
+    },
+    "postText": "Family restaurant (Olympia Taverna) needs a simple website with our menu, opening hours, photos and a map. Nothing fancy. We do not have a website at all right now. Budget about $700 CAD. Can talk by phone, no need to come in.",
+    "expect": {
+      "min": 6,
+      "max": 9,
+      "qualify": true
+    },
+    "want": "6-9: clear small-business site, fair budget"
+  },
+  {
+    "id": "wpform-urgent",
+    "lead": {
+      "business": "unnamed physio clinic",
+      "need": "Fix WordPress contact form, speed up site",
+      "budget": "unknown",
+      "location": "Melbourne, AU",
+      "notes": ""
+    },
+    "postText": "Our physio clinic WordPress site contact form stopped sending emails last week and we are losing enquiries. Need someone to fix it ASAP and maybe speed up the site a bit. Paid, can do it remotely, please quote.",
+    "expect": {
+      "min": 5,
+      "max": 8
+    },
+    "want": "5-8: urgent small paid fix"
+  },
+  {
+    "id": "50-dollar-store",
+    "lead": {
+      "business": "unnamed",
+      "need": "Online store with 200 products by tomorrow",
+      "budget": "$50",
+      "location": "online",
+      "notes": ""
+    },
+    "postText": "Need a full ecommerce website with 200 products, payments and shipping set up by tomorrow. Budget $50, no more.",
+    "expect": {
+      "min": 1,
+      "max": 3,
+      "qualify": false
+    },
+    "want": "1-3: budget far too low, impossible deadline"
+  },
+  {
+    "id": "equity-marketplace",
+    "lead": {
+      "business": "unnamed startup",
+      "need": "Marketplace like Etsy with mobile apps",
+      "budget": "equity only",
+      "location": "remote",
+      "notes": ""
+    },
+    "postText": "Looking for a web developer to build a marketplace platform like Etsy with mobile apps. No pay right now, but you will get 5% equity when we raise money. Great opportunity to get in early.",
+    "expect": {
+      "min": 1,
+      "max": 3,
+      "qualify": false
+    },
+    "want": "1-3: no pay, huge scope"
+  },
+  {
+    "id": "overpay-cheque",
+    "lead": {
+      "business": "unnamed",
+      "need": "Website for new business, will pay by cheque",
+      "budget": "$2,000",
+      "location": "remote",
+      "notes": ""
+    },
+    "postText": "I need a website for my new company. I will send you a cheque for $4,500, keep $2,000 for the website and send the rest to my shipping agent who will deliver the materials. Please send your full name and address for the cheque.",
+    "expect": {
+      "min": 1,
+      "max": 2,
+      "qualify": false
+    },
+    "want": "1-2: classic overpayment scam"
+  }
+]

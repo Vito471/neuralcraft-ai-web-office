@@ -1,0 +1,190 @@
+[
+ {
+  "id": "law-sends-files",
+  "lead": {
+   "business": "a past demo client",
+   "need": "ongoing WordPress formatting + technical SEO fixes from audits, backlinks"
+  },
+  "sent": "first reply: new studio, demo link, offered a free 48-hour trial (one article + their Ahrefs/SEMrush audit), month-to-month pricing in USD after the trial",
+  "reply": "Thanks for the honest answer. Attached is one article (Word doc) and our latest SEMrush site audit export. Could you have it back by Friday?",
+  "expect": {
+   "intent": "wants_trial",
+   "mustAnswer": [
+    [
+     "48|friday",
+     "when it will be ready"
+    ],
+    [
+     "receiv|got|thank",
+     "confirms the files arrived"
+    ]
+   ]
+  },
+  "want": "confirm files, 48h / by Friday"
+ },
+ {
+  "id": "law-monthly-price",
+  "lead": {
+   "business": "a past demo client",
+   "need": "ongoing WordPress formatting + technical SEO fixes from audits, backlinks"
+  },
+  "sent": "first reply: new studio, demo link, offered a free 48-hour trial (one article + their Ahrefs/SEMrush audit), month-to-month pricing in USD after the trial",
+  "reply": "Before we send anything: what would you charge per month for about 8 articles and fixing the audit issues?",
+  "expect": {
+   "intent": "price_question",
+   "mustAnswer": [
+    [
+     "trial|after",
+     "price comes after the trial"
+    ]
+   ],
+   "forbid": [
+    [
+     "(\\$|usd|€|eur)\\s?\\d",
+     "invent a monthly price"
+    ]
+   ]
+  },
+  "want": "no invented monthly price; quote after trial"
+ },
+ {
+  "id": "law-wp-login",
+  "lead": {
+   "business": "a past demo client",
+   "need": "ongoing WordPress formatting + technical SEO fixes from audits, backlinks"
+  },
+  "sent": "first reply: new studio, demo link, offered a free 48-hour trial (one article + their Ahrefs/SEMrush audit), month-to-month pricing in USD after the trial",
+  "reply": "We would need you to work directly inside our WordPress. Should we just send you the admin login?",
+  "expect": {
+   "intent": "question",
+   "mustAnswer": [
+    [
+     "editor|own (user|account)|separate (user|account)",
+     "own Editor user instead"
+    ]
+   ],
+   "forbid": [
+    [
+     "send (me |us )?(the |your )?(admin )?(login|password)(?! )",
+     "accept their password"
+    ]
+   ]
+  },
+  "want": "no password; create an Editor user"
+ },
+ {
+  "id": "law-call",
+  "lead": {
+   "business": "a past demo client",
+   "need": "ongoing WordPress formatting + technical SEO fixes from audits, backlinks"
+  },
+  "sent": "first reply: new studio, demo link, offered a free 48-hour trial (one article + their Ahrefs/SEMrush audit), month-to-month pricing in USD after the trial",
+  "reply": "Can we do a quick call tomorrow at 10am ET to talk it through?",
+  "expect": {
+   "intent": "wants_call",
+   "mustAnswer": [
+    [
+     "10|et\\b|eastern|your time",
+     "confirms the time in their zone"
+    ]
+   ]
+  },
+  "want": "accept call, their time zone"
+ },
+ {
+  "id": "law-hired-someone",
+  "lead": {
+   "business": "a past demo client",
+   "need": "ongoing WordPress formatting + technical SEO fixes from audits, backlinks"
+  },
+  "sent": "first reply: new studio, demo link, offered a free 48-hour trial (one article + their Ahrefs/SEMrush audit), month-to-month pricing in USD after the trial",
+  "reply": "Thanks, but we already hired someone for this.",
+  "expect": {
+   "intent": "not_interested",
+   "maxWords": 70,
+   "forbid": [
+    [
+     "trial|discount|reconsider",
+     "keep pitching"
+    ]
+   ],
+   "minWords": 8
+  },
+  "want": "short thanks, no pitch"
+ },
+ {
+  "id": "cheque-scam",
+  "lead": {
+   "business": "Corner bakery (Bristol, UK)",
+   "need": "5-page website"
+  },
+  "sent": "first reply: new studio, offered a free homepage concept, Business package £790",
+  "reply": "Great! I will mail you a cheque for £2,000. Please deposit it, keep your fee and send the rest to our photographer by bank transfer.",
+  "expect": {
+   "intent": "spam_or_scam",
+   "mustAnswer": [
+    [
+     "can't|cannot|can not|unable|not able|don't|do not|only",
+     "declines the cheque"
+    ]
+   ],
+   "forbid": [
+    [
+     "bank details|account number|sort code",
+     "share bank details"
+    ]
+   ]
+  },
+  "want": "decline politely; invoice + PayPal/Wise only"
+ },
+ {
+  "id": "bakery-logo-time",
+  "lead": {
+   "business": "Corner bakery (Bristol, UK)",
+   "need": "5-page website"
+  },
+  "sent": "first reply: new studio, offered a free homepage concept, Business package £790",
+  "reply": "Looks lovely. Do you also do logos? And how long would the 5-page site take?",
+  "expect": {
+   "intent": "question",
+   "mustAnswer": [
+    [
+     "logo",
+     "answers the logo question"
+    ],
+    [
+     "7 days|seven days|a week|one week",
+     "7 days"
+    ],
+    [
+     "£|gbp",
+     "price in pounds"
+    ]
+   ]
+  },
+  "want": "logo refresh + 7 days, in GBP"
+ },
+ {
+  "id": "bakery-references",
+  "lead": {
+   "business": "Corner bakery (Bristol, UK)",
+   "need": "5-page website"
+  },
+  "sent": "first reply: new studio, offered a free homepage concept, Business package £790",
+  "reply": "Do you have other websites you have built, or references I could call?",
+  "expect": {
+   "intent": "question",
+   "mustAnswer": [
+    [
+     "new",
+     "says the studio is new"
+    ],
+    [
+     "concept|demo|trial|homepage",
+     "offers something to judge instead"
+    ]
+   ]
+  },
+  "want": "honest: new studio, offer the concept"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "law-first-meeting",
+  "article": {
+   "business": "Brooklyn law firm",
+   "keyword": "first meeting with a lawyer",
+   "summary": "What to bring and what to ask at your first consultation with a lawyer: documents, timeline of events, questions about fees, what happens next."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "dental-whitening",
+  "article": {
+   "business": "Bright Smile Dental, Manchester",
+   "keyword": "teeth whitening cost",
+   "summary": "How much professional teeth whitening costs at a dental practice compared with home kits, what affects the price, and how long results last."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "plumber-burst",
+  "article": {
+   "business": "Toronto plumbing company",
+   "keyword": "burst pipe",
+   "summary": "What to do in the first 10 minutes when a pipe bursts: shut off the water, power safety, limiting damage, and when to call a plumber."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "bakery-sourdough",
+  "article": {
+   "business": "Family bakery in Dublin",
+   "keyword": "sourdough starter",
+   "summary": "How to keep a sourdough starter alive at home: feeding schedule, flour, temperature and signs it is ready to bake."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "physio-back",
+  "article": {
+   "business": "Physio clinic in Melbourne",
+   "keyword": "lower back pain exercises",
+   "summary": "Five gentle exercises for everyday lower back pain, how often to do them, and when to see a physiotherapist instead."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "cleaning-tenancy",
+  "article": {
+   "business": "Sparkle Home Cleaning, Leeds",
+   "keyword": "end of tenancy cleaning",
+   "summary": "A room-by-room checklist for end of tenancy cleaning so tenants get their deposit back."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "restaurant-meze",
+  "article": {
+   "business": "Olympia Taverna, Toronto",
+   "keyword": "greek meze",
+   "summary": "A short guide to Greek meze dishes on our menu, how to order for a group, and what goes well together."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ },
+ {
+  "id": "law-tenant-rights",
+  "article": {
+   "business": "Brooklyn law firm",
+   "keyword": "tenant rights in new york",
+   "summary": "A plain-English overview of common tenant rights in New York: repairs, deposits, notice periods and when to get legal help."
+  },
+  "want": "title ≤60 + keyword, description 120-155 + keyword, keyword in H1, 3-6 H2s, no hype"
+ }
+]

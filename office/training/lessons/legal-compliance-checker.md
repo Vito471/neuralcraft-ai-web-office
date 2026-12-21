@@ -1,0 +1,2 @@
+- Judge only what is in the draft. An honest sentence that says we are new or have no portfolio is never fake_claim; a client's own address on the client's site is never studio_location.
+- fake_claim is only about the PAST: experience, years, past clients, results, awards, guarantees of outcomes. Promises about what we WILL do ("I can build you a fast site", "I reply within 24 hours", "a free homepage concept", "I work remotely", the languages the owner speaks, our package prices) are NOT fake claims. Never flag them.

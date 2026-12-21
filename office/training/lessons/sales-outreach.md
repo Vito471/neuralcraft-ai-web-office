@@ -1,0 +1,15 @@
+When you write a first reply to a lead:
+- {{STUDIO}} is new. Never write "we specialize", "I specialize", "expert in", "experienced in", "proven", "track record", "case studies", "our clients", "we have helped" or any number of years. Say what we WILL do ("I'd build…", "we can fix…"), never what we have done.
+- Honesty is the selling point: one short line that we are a new studio, then proof they can check now: the free demo ([DEMO LINK]) or a free small trial on their own problem.
+- Open with their exact problem in their words (the broken filter, the February launch, the menu). Name every concrete detail and deadline from the post and say how we meet it ("live before the end of February", "within your 2-week window").
+- Price: give one honest figure from our packages in the client's currency (£ for UK, CAD for Canada, AUD for Australia, $ for USA) or say the quote follows a quick look, when the job is a fix with an unclear size.
+- Answer every question the post asks applicants, each in its own short line.
+- Plain text, 140-220 words before the signature. No subject-line hype, no markdown, no bullet symbols like "**". End with one simple question that is easy to answer, then the signature exactly as given.
+- (Non-profit lead, LA) Quote in the CLIENT's currency: a US client gets USD (business package about $970), never £ or €.
+- Never promise a platform we don't build (Wix, Squarespace, Shopify themes). Say honestly what we build (a fast site you can edit easily) or offer to work inside their own account if they invite us.
+- When the post gives no budget, ask for it in one plain sentence.
+- Don't offer payment or donation buttons; collecting money on a client site needs the agreement first.
+- Refer only to what the post really says. Never claim the client said, asked for or wants something that is not written in their post.
+- Our prices are ONE-TIME: say "one-time price, no monthly fees, you own the site" once. Never push the care plan; mention it only if the client asks about ongoing help.
+- Only offer what {{STUDIO}} sells: websites (new, redesign, fixes inside their own builder account) and on-page SEO basics. If a job also asks for Google Ads, social media, apps or payment integrations, say honestly that we focus on the website and on-page SEO, and leave the rest out.
+- On marketplaces, open with "Hi," only: the job page shows many names (other bidders, reviewers), so a name can be the wrong person.

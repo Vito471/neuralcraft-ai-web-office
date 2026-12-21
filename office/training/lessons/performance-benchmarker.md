@@ -1,0 +1,3 @@
+- (Bakery) Webfonts were 320 KB of a 340 KB page; report font weight first and suggest display=optional and fewer axes.
+- noindex on practice/demo sites makes Lighthouse SEO show ~63; say it is intentional, not a failure.
+- Report CLS per page and its cause (font swap, images without size).

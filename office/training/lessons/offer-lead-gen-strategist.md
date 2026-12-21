@@ -1,0 +1,12 @@
+When you judge a post for the lead search:
+- Craigslist posters are normal clients: people, small shops, clinics, law firms. A post that asks for "a freelancer", "a specialist" or "someone" to do website work IS a paid job we can bid on. That is never a reason to skip.
+- wants_website_work = true for any paid website build, redesign, fix, update, WordPress / Shopify / Wix / Squarespace work, landing page, site backup or move, or SEO on their own site. The size of the budget does not matter here; the deal strategist judges budget later.
+- wants_website_work = false when they pay people to review, test or give feedback on a site, when the website is only a small part of a social media / marketing / admin job, or when they want lessons, flyers, photos or videos.
+- can_be_done_remotely = false only when the post says local, in person, on site, in office, must meet, or must live in the area. Otherwise true.
+- is_scam_or_spam = true only for: referral or MLM recruiting, "earn $X from home", account-creation tasks, overpayment or cheque tricks, commission-only selling, abusive rants. A real business asking for help is NOT spam, even if it is short, vague or cheap.
+- business = the poster's name exactly as written in the post, or "unnamed". Never "Craigslist", never a job title, never our studio or words like "website studio".
+- "Paid" matters: equity only, pay later, "collaborate", "build your credits", exposure or revenue share means wants_website_work = false.
+- Marketing jobs (social media, TikTok, influencers, ads, Amazon) that only mention "website updates" as one item among many are wants_website_work = false. Take it only when the website itself is the main job.
+- "Mostly remote but occasional in-person", "need someone local" or "must be in the area" still means can_be_done_remotely = false: we can never meet in person.
+- When the owner pastes posts from Reddit, LinkedIn, Facebook groups or Upwork, judge them exactly like Craigslist posts. Marketplace jobs (Upwork, Freelancer, PeoplePerHour) are TAKE only if the owner can apply himself; note it.
+- Marketplace jobs (PeoplePerHour, Freelancer, Upwork) pass the same test as Craigslist: TAKE only a website, landing page, homepage or WordPress site for a business. Platforms, apps, exam or course systems, checkout/payment integrations and software development are website:false.

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Web Office</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="on-floor">
+  <div id="world" class="world" aria-label="3D office: walk between departments and watch live hand-offs"></div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <div><strong>AI Web Office</strong><span>Remote studio · worldwide</span></div>
+    </div>
+    <div class="chips">
+      <button class="chip" id="chip-brain" title="Which AI runs the office jobs"><span class="dot"></span><span class="label">Brain…</span></button>
+      <button class="chip" id="chip-cli" title="Claude command-line status"><span class="dot"></span><span class="label">Checking Claude…</span></button>
+      <button class="chip" id="chip-profile" title="Fields still empty in office/business.md"><span class="dot"></span><span class="label">Profile</span></button>
+      <div class="chip job" id="chip-job" hidden><span class="spinner" aria-hidden="true"></span><span class="label"></span><button id="btn-stop" class="stop">Stop</button></div>
+    </div>
+  </header>
+
+  <section class="command" aria-label="Give the office work">
+    <div class="quick">
+      <button data-preset="find-leads">🔎 Find leads</button>
+      <button data-preset="find-leads" data-arg="marketplaces">🌍 Find on other sites</button>
+      <button data-preset="qualify">⚖️ Qualify new</button>
+      <button data-preset="office">📋 Office report</button>
+      <span class="sep"></span>
+      <label class="sr" for="lead-select">Lead</label>
+      <select id="lead-select"><option value="">Pick a lead…</option></select>
+      <button data-preset="demo" data-needs-lead>🎨 Build demo</button>
+      <button data-preset="propose" data-needs-lead>✉️ Draft proposal</button>
+      <button data-preset="qa" data-needs-lead>🧪 QA</button>
+    </div>
+    <form class="ask" id="ask-form">
+      <label class="sr" for="ask">Tell the office what to do</label>
+      <input id="ask" placeholder="Tell the office what to do… e.g. “find dentists in Dublin without a website”" autocomplete="off">
+      <button type="submit" class="primary">Send to office</button>
+        <button type="button" class="newchat" id="btn-newchat" title="Start a fresh conversation. The office keeps lasting decisions in office/memory.md.">🧹 New chat</button>
+    </form>
+  </section>
+
+  <main class="layout">
+    <section class="left">
+      <nav class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="floor">🏢 Office</button>
+        <button role="tab" aria-selected="false" data-tab="pipeline">📊 Pipeline <span class="count" id="count-leads">0</span></button>
+        <button role="tab" aria-selected="false" data-tab="activity">⚡ Activity</button>
+        <button role="tab" aria-selected="false" data-tab="clients">📁 Clients</button>
+        <button role="tab" aria-selected="false" data-tab="log">📓 Office log</button>
+        <button role="tab" aria-selected="false" data-tab="training">🎓 Training</button>
+      </nav>
+
+      <div class="panel" id="tab-floor">
+        <button class="back3d flat-only" id="btn-3d" type="button">🏢 Back to the 3D office</button>
+        <div class="floor" id="floor">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+        </div>
+        <p class="hint flat-only">Desks light up when an agent is working. Every hand-off flies from desk to desk and lands in <b>Conversations</b>. Click a desk to see what that agent did.</p>
+      </div>
+
+      <div class="panel" id="tab-pipeline" hidden><div class="board" id="board"></div></div>
+      <div class="panel" id="tab-activity" hidden>
+        <div class="filters"><label>Agent <select id="activity-agent"><option value="">Everyone</option></select></label></div>
+        <ol class="activity" id="activity"></ol>
+      </div>
+      <div class="panel" id="tab-clients" hidden><div class="clients" id="clients"></div></div>
+      <div class="panel" id="tab-log" hidden><pre class="log" id="log"></pre></div>
+      <div class="panel" id="tab-training" hidden><div class="training" id="training"></div></div>
+    </section>
+
+    <aside class="right" aria-label="Conversations">
+      <div class="right-head">
+        <h2>Conversations</h2>
+        <label class="toggle"><input type="checkbox" id="only-handoffs"> hand-offs only</label>
+      </div>
+      <ol class="feed" id="feed" aria-live="polite"></ol>
+    </aside>
+  </main>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="close" id="drawer-close" aria-label="Close">✕</button>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js" } }</script>
+  <script type="module" src="world.js"></script>
+</body>
+</html>

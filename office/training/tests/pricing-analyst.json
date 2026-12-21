@@ -1,0 +1,75 @@
+[
+ {
+  "id": "london-onepage",
+  "request": "One-page site for my dog grooming business in London.",
+  "expect": {
+   "package": "starter",
+   "currency": "GBP",
+   "days": 3
+  }
+ },
+ {
+  "id": "toronto-dental",
+  "request": "Dental clinic in Toronto needs a 5-page website.",
+  "expect": {
+   "package": "business",
+   "currency": "CAD",
+   "days": 7
+  }
+ },
+ {
+  "id": "sydney-blog",
+  "request": "Café in Sydney: 8 pages plus a blog.",
+  "expect": {
+   "package": "plus",
+   "currency": "AUD",
+   "days": 14
+  }
+ },
+ {
+  "id": "austin-6pages",
+  "request": "Plumber in Austin, Texas wants a 6-page site.",
+  "expect": {
+   "package": "business",
+   "extra_pages": 1,
+   "currency": "USD"
+  }
+ },
+ {
+  "id": "dublin-logo",
+  "request": "4-page site for a hair salon in Dublin, and we need a new logo too.",
+  "expect": {
+   "package": "business",
+   "logo": true,
+   "currency": "EUR",
+   "days": 7
+  }
+ },
+ {
+  "id": "zurich-rush",
+  "request": "3-page site for a yoga studio in Zurich, we need it super fast (rush).",
+  "expect": {
+   "package": "business",
+   "rush": true,
+   "currency": "CHF"
+  }
+ },
+ {
+  "id": "berlin-shop",
+  "request": "Online shop with 200 products and customer logins, Berlin.",
+  "expect": {
+   "package": "custom",
+   "currency": "EUR"
+  }
+ },
+ {
+  "id": "dubai-care",
+  "request": "One-page site for a tailor in Dubai, and please keep it updated every month.",
+  "expect": {
+   "package": "starter",
+   "currency": "EUR",
+   "care_plan": true,
+   "days": 3
+  }
+ }
+]
