@@ -106,7 +106,7 @@ You can also type a plain request into the office box, for example *"find dentis
 
 ### The team
 
-32 specialist agents work in nine departments: **Front desk · Sales & leads · Design studio · SEO & content ·
+31 specialist agents, coordinated by the office manager, work in nine departments: **Front desk · Sales & leads · Design studio · SEO & content ·
 Build room · QA lab · Studio marketing · Finance & client care · Research desk.** Each agent has its own file in
 `.claude/agents/` with the studio's rules at the top, so improving that file improves the agent.
 
@@ -268,7 +268,7 @@ Training and checks from the command line: `npm run train`, `npm run exam`, `npm
 - [x] 3D office: a Manhattan floor over Central Park built from real map data, with walking, rooms, live hand-offs,
       a floor plan, day and night light and office music
 - [x] The full pipeline from finding leads to the invoice, with 12 commands
-- [x] 32 specialist agents with the studio's rules built in
+- [x] 31 specialist agents with the studio's rules built in
 - [x] Free local brain (Ollama) with an optional cloud brain
 - [x] Review gates: code checks, compliance checker, reality checker, and a site tester in a real browser
 - [x] Training: lessons, worked examples, per-agent tests and an end-to-end marketplace exam
