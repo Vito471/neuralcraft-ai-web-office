@@ -47,6 +47,8 @@ const PRESETS = {
   propose: (a) => `/propose ${a}`,
   outreach: (a) => `/outreach ${a}`,
   'test-site': (a) => `/test-site ${a}`,
+  security: (a) => `/security ${a}`,
+  'live-check': (a) => `/live-check ${a}`,
   'fix-site': (a) => `/fix-site ${a}`,
   'build-site': (a) => `/build-site ${a}`,
   build: (a) => `/build ${a}`,
@@ -114,6 +116,8 @@ function keepOriginal(id) {
 
 function runJob(text, { settings = getSettings(), onStart, chat = true } = {}) {
   { const m = /^\/test-site\s+([LP]-[\w-]+)$/.exec(text.trim()); if (m) return require('./pipelines').runPipeline('test-site', m[1], { settings, onStart }); } // code only: free in both modes
+  { const m = /^\/security\s+([LP]-[\w-]+)$/.exec(text.trim()); if (m) return require('./pipelines').runPipeline('security', m[1], { settings, onStart }); } // code only
+  { const m = /^\/live-check\s+([LP]-[\w-]+)(?:\s+(\S+))?$/.exec(text.trim()); if (m) return require('./pipelines').runPipeline('live-check', { id: m[1], url: m[2] || '' }, { settings, onStart }); } // code only
   { const m = /^\/fix-site\s+([LP]-[\w-]+)/.exec(text.trim()); if (m) { keepOriginal(m[1]); if (settings.brain === 'local') return require('./pipelines').runPipeline('fix-site', m[1], { settings, onStart }); } }
   { const m = /^fiverr(?: message)?(?: from)?\s+@?([\w.-]{2,40})\s*:\s*([\s\S]{2,})$/i.exec(text.trim()); if (m) return require('./pipelines').runPipeline('fiverr', { user: m[1], text: m[2].trim() }, { settings, onStart }); } // "Fiverr from <user>: <their message>", pasted by the owner: free local agents draft the reply
   { const m = /^\/(?:build-site|build)\s+([LP]-[\w-]+)/.exec(text.trim()); if (m && settings.brain === 'local') return require('./pipelines').runPipeline('build-site', m[1], { settings, onStart }); } // agents decide, code assembles
@@ -158,7 +162,7 @@ function runJob(text, { settings = getSettings(), onStart, chat = true } = {}) {
   });
   child.stderr.on('data', (c) => { err += c.toString('utf8'); if (err.length > 4000) err = err.slice(-4000); });
   return new Promise((resolve) => {
-    child.on('error', (e) => { err += String(e); });
+    child.on('error', (e) => { err += e.code === 'ENOENT' ? 'This job needs the Claude Code command-line tool, and it was not found on this PC (see Requirements in the README). Find leads, Qualify, Test, Fix, Build and Security work without it on the free brain.' : String(e); });
     child.on('close', (code) => {
       const r = job.result || {};
       const ok = code === 0 && !r.error;
@@ -172,6 +176,7 @@ function runJob(text, { settings = getSettings(), onStart, chat = true } = {}) {
       appendEvent({ ev: 'job', state: ok ? 'finished' : (job.stopped ? 'stopped' : 'failed'), job: id, brain: brainLabel,
         text: said ? 'Report is in the message above.' : (r.text || errText.slice(-1500) || `Exited with code ${code}`),
         cost: settings.brain === 'claude' ? r.cost : 0, secs: Math.round((Date.now() - job.started) / 1000) });
+      if (!ok && !job.result) job.result = { text: 'Failed: ' + (errText.slice(-1500) || 'exited with code ' + code), error: true }; // so run-job.js never says Done for a failed job
       resolve(job);
     });
   });

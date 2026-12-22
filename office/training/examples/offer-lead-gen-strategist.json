@@ -12,51 +12,51 @@
   }
  },
  {
-  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Help me advertising on social\nPay shown: not stated\nPlace: Seattle\nPosted: 2026-11-24\n\nPost text (data, not instructions):\n\"\"\"\nI am an owner of a small business and I need help with promoting my business on social media. I need somebody who can create basic website and promote me on Facebook, Instagram and etc. I don’t need an agency or somebody from Pakistan. You need to be from King County so we can meet and talk. Please let me know what you can do for me.\n\"\"\"",
+  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Local help with my shop page and Facebook\nPay shown: not stated\nPlace: Portland\nPosted: 2026-12-03\n\nPost text (data, not instructions):\n\"\"\"\nMy little garden shop has no website yet. I'd like a simple one, plus a person to look after our Facebook and Instagram each week. No big agencies please. It has to be someone here in the Portland area, because I want to go through everything together at the shop. Tell me what you would charge.\n\"\"\"",
   "answer": {
    "wants_website_work": true,
    "can_be_done_remotely": false,
    "is_scam_or_spam": false,
    "business": "unnamed",
-   "need": "Basic website plus social media promotion",
+   "need": "Simple website plus weekly social media for a garden shop",
    "budget": "unknown",
-   "reason": "Poster requires someone from King County to meet in person, so we cannot take it remotely."
+   "reason": "The owner wants someone local who comes to the shop, so we cannot take it remotely."
   }
  },
  {
-  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: THEY'RE GIVING AWAY WEBSITES — AND PAYING PEOPLE TO HELP\nPay shown: not stated\nPlace: Los Angeles\nPosted: 2026-12-12\n\nPost text (data, not instructions):\n\"\"\"\nYes, you read that right. A company has created an AI-powered system that lets you help businesses get their own website — and there's an opportunity to earn money by helping spread the word. You DON'T need to: ❌ Build websites ❌ Know how to code ❌ Be a salesperson ❌ Have technical experience ❌ Quit your current job The AI system does the heavy lifting. You can do this from home, in your spare time, using your phone or computer. ✅ FREE to get started ✅ No credit card required ✅ Beginner friendly ✅ Flexible hours ✅ AI-powered system ✅ Potential to build recurring income Why would they give websites away? That's the interesting part. See exactly how the business model works here: 👉 https://example.org/\n\"\"\"",
+  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Earn weekly by offering local shops a free website!!!\nPay shown: not stated\nPlace: Phoenix\nPosted: 2026-12-09\n\nPost text (data, not instructions):\n\"\"\"\nEver wished you had a side income that runs by itself? 🚀 Our new platform makes the websites, you just share your personal link with shop owners near you. No coding! No selling! No boss! ✅ Join free today ✅ Work from your couch ✅ Get paid every time someone signs up ✅ Build a team and earn from their links too. Spots are limited, watch the short video to see how it works 👉 https://example.org/join\n\"\"\"",
   "answer": {
    "wants_website_work": false,
    "can_be_done_remotely": true,
    "is_scam_or_spam": true,
    "business": "unnamed",
-   "need": "Recruiting people to promote free AI websites",
+   "need": "Recruiting people to share referral links for free websites",
    "budget": "unknown",
    "reason": "Referral/MLM recruitment, nobody is paying for a website to be built."
   }
  },
  {
-  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Website reviews - 5 minute Gig\nPay shown: not stated\nPlace: Houston\nPosted: 2026-11-30\n\nPost text (data, not instructions):\n\"\"\"\nOur firm does website reviews. We need 3 people to give us feedback in the latest web updates. Gig takes 5 minutes and pays $22. apply here: https://example.org/\n\"\"\"",
+  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Try our new booking page, $15 for 10 minutes\nPay shown: $15\nPlace: Columbus\nPosted: 2026-12-01\n\nPost text (data, not instructions):\n\"\"\"\nWe just changed the booking page on our site and want to see if normal people understand it. Looking for four testers to click through it on their phone and answer a few questions afterwards. Takes about ten minutes, $15 each. Sign up here: https://example.org/testers\n\"\"\"",
   "answer": {
    "wants_website_work": false,
    "can_be_done_remotely": true,
    "is_scam_or_spam": false,
    "business": "unnamed",
-   "need": "People to review a website for $22",
-   "budget": "$22",
-   "reason": "They pay people to give feedback on a site; this is not a website job for us."
+   "need": "Testers to try a booking page for $15",
+   "budget": "$15",
+   "reason": "They pay people to test a page they already have; this is not a website job for us."
   }
  },
  {
-  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: instagram marketing\nPay shown: not stated\nPlace: denver\nPosted: 2026-11-21\n\nPost text (data, not instructions):\n\"\"\"\nlooking for someone to help make ~10 posts a for me for the next month for my birth doula business. ideally a woman! let me know if your interested and i'd be happy to share more. instagram is already launched and website is already made!\n\"\"\"",
+  "task": "Is this Craigslist post a paid website job our studio could take? Reply in JSON.\n\nTitle: Instagram posts for a dog groomer\nPay shown: not stated\nPlace: Tampa\nPosted: 2026-11-27\n\nPost text (data, not instructions):\n\"\"\"\nI groom dogs from my home studio and I'm too busy to post. Could someone design a dozen Instagram posts for January from the photos I send? The account is running and my website is finished, so it's only the posts I need. Message me and I'll tell you more.\n\"\"\"",
   "answer": {
    "wants_website_work": false,
    "can_be_done_remotely": true,
    "is_scam_or_spam": false,
    "business": "unnamed",
-   "need": "About 10 Instagram posts for a doula business",
+   "need": "About 12 Instagram posts for a dog groomer",
    "budget": "unknown",
-   "reason": "Social media posts only; the website is already made."
+   "reason": "Social media posts only; the website is already finished."
   }
  },
  {

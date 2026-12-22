@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-blue">
-  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-informational">
+  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-informational">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
   <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-green">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-success">
@@ -21,6 +21,9 @@
 > **Work in progress.** The office works end to end, but it is still being improved and tested.
 > See the [roadmap](#roadmap) for what is done and what comes next, and [Licence](#licence) for how the
 > project will open up once its goals are reached.
+>
+> **Using 0.2.0 or older? Please update.** 0.3.0 closes a security hole in the website preview
+> (see the [changelog](CHANGELOG.md)).
 
 ---
 
@@ -53,6 +56,8 @@
 - **Builds and tests:** full static sites (HTML, CSS, a little JavaScript) that are fast, mobile-first, accessible
   and ready to drop onto free hosting. A tester opens every page in a real browser, at desktop and phone size,
   and checks every link, button, form and text contrast.
+- **Guards the launch:** a security check, security headers and a restore-tested backup before a site goes live, and a
+  check of the live address afterwards.
 - **Checks itself:** no site or draft moves on until its reviewers pass it: code checks, a compliance check
   (no invented claims, no AI mentions, no fake contacts) and a reality check (is every sentence true to the client's post?).
 - **Keeps records:** a lead pipeline, an office log, client folders and an office memory of your decisions.
@@ -98,7 +103,9 @@ new → qualified → demo-built → proposal-ready → sent → replied → won
 | Build | `/build <id>` | the full site (in free mode, a step-by-step build: the agents plan the pages, style and words, code assembles and checks them) |
 | Fix a site | `/fix-site <id>` | a repaired site (the original is kept) and a fix report |
 | QA | `/qa <id>` | a test report with desktop and phone screenshots |
+| Security | `/security <id>` | the last gate before launch: a security report, security headers for the host, and a backup that was unpacked and compared |
 | Deliver | `/deliver <id>` | a handover note, a zip and launch steps |
+| Live check | `/live-check <id> <address>` | a report on the launched site: certificate, https, headers, private files, every page, and whether it is the version you tested |
 | Invoice | `/invoice <id> deposit\|final` | an invoice draft (you send it and mark it paid) |
 | Status | `/office` | what needs you today, and money in and outstanding |
 
@@ -115,10 +122,18 @@ Build room · QA lab · Studio marketing · Finance & client care · Research de
 | Work | Reviewed by | Passes when |
 |---|---|---|
 | A website | site tester (`node office/app/tools/site-test.js`) and the design check | every link, button, image, form and keyboard stop works, text contrast meets WCAG AA, and the 2026 design standard holds |
+| A site before launch | security check (`office/app/tools/security-check.js`), the site tester again with the security headers on, and a backup | no secrets, private files, unsafe forms or leftover placeholders, every page still works, and the backup unpacks to the same files |
+| A launched site | live check (`office/app/tools/live-check.js`) | the certificate is valid, http goes to https, the headers are there, nothing private is served, every page loads, and the files match the tested version |
 | A draft (email, proposal) | code checks, compliance checker, reality checker | no invented claims, contacts or AI mentions, the right currency, and every sentence about the client is true to their post |
 
 Failed work goes back to its maker with the reviewer's notes. After three failed rounds the office reports the
 problem instead of pretending it is done.
+
+The security and live checks are code only: they need no model and take about a minute or two. The live check opens
+normal pages and a short list of file names that must not exist. Use it only on sites you built or look after.
+
+**Read every headline yourself before a client sees it.** The reviewers can still miss a promise that is made by
+recombining true words from the brief (for example "fixed the same day" when the brief says "we *reply* the same day").
 
 ### Training
 
@@ -198,7 +213,9 @@ You arrive over Central Park and fly in through the window.
 3. Pick a lead and click **Build demo**, then **Draft proposal**.
 4. Read the draft in the client folder, change anything you like, and send it yourself.
 5. When the client replies, paste the reply into the office. It updates the lead and drafts your answer.
-6. When a deal is won: `/build`, `/qa`, `/deliver` and `/invoice`.
+6. When a deal is won: `/build`, `/qa`, `/security`, `/deliver` and `/invoice`.
+7. After you put the site online: `/live-check <id> <address>`, and send one real message through its form.
+   `npm run live-check -- --all` checks every launched site again, for example once a month.
 
 `START-HERE.md` has the full routine. After code changes on Windows, restart the server with
 `office\app\restart-server.cmd`; open windows reconnect by themselves.
@@ -228,6 +245,8 @@ You arrive over Central Park and fly in through the window.
 ## Privacy and your data
 
 - The server listens on **127.0.0.1 only**: nothing is reachable from outside your PC.
+- **Client sites are kept apart from the office.** Previews run on their own port (4748), so a page inside a preview
+  cannot read your records or give the office orders. Requests from other websites are refused.
 - **No telemetry, no analytics, nothing sent home.** The only network traffic is what you ask for: web searches
   for leads, the pages the office reads, and the model you choose.
 - Your records (`office/business.md`, `memory.md`, `leads.csv`, `log.md`, `clients/`, `office/app/data/`) stay on
@@ -243,7 +262,8 @@ You arrive over Central Park and fly in through the window.
 4. **No fake claims.** No invented testimonials, reviews, portfolio items, logos, awards or numbers. Unknown facts
    become `[CLIENT TO PROVIDE]` placeholders.
 5. **No AI mentions in client work.** Everything a client sees is signed by you, for your studio.
-6. **Honest status.** A site is "done" only after QA passes with screenshots.
+6. **Honest status.** A site is "done" only after QA passes with screenshots, launched only after the security check
+   passes, and delivered only after the live check passes.
 
 The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 
@@ -251,9 +271,10 @@ The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 
 | Problem | What to do |
 |---|---|
-| **"Office already running on port 4747"** | The office is already open: go to http://127.0.0.1:4747. To use another port, set `OFFICE_PORT` (for example `OFFICE_PORT=4800 npm start`). |
+| **"Office already running on port 4747"** | The office is already open: go to http://127.0.0.1:4747. To use another port, set `OFFICE_PORT` (for example `OFFICE_PORT=4800 npm start`). Previews use the next port up. |
+| **The security check says "NOT READY"** | Usually leftover placeholders such as `[CLIENT TO PROVIDE]`. Fill them in, then run it again. The report is in `clients/<id>/qa/security.md`. |
 | **The "Free local" chip is red / jobs do nothing** | Start Ollama, then check that `ollama list` shows `office-brain`. If not, repeat install step 2. |
-| **Jobs are very slow** | The local model runs on your graphics card. With less than 8 GB of video memory it falls back to the processor, which is much slower. Close other heavy programs, or switch to the cloud brain for big jobs. A full multi-page site build in free mode can take about an hour. |
+| **Jobs are very slow** | The local model runs on your graphics card. With less than 8 GB of video memory it falls back to the processor, which is much slower. Close other heavy programs, or switch to the cloud brain for big jobs. A full multi-page site build in free mode took 11 to 55 minutes in our tests. |
 | **"Claude not signed in"** | Only needed for the optional cloud brain. In free mode you can ignore it. To sign in, run `claude` once in a terminal. |
 | **"Profile: N fields to fill"** | Open `office/business.md` and fill in every `[...]`: prices, payment method, business types. |
 | **The site tester cannot find a browser** | Install Google Chrome (or use Microsoft Edge on Windows). |
@@ -261,7 +282,8 @@ The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 | **Start again from zero** | Delete `office/business.md`, `memory.md`, `leads.csv` and `log.md` and the folders in `clients/` (except the sample), then run setup again. They are rebuilt from `office/starter/`. |
 
 Training and checks from the command line: `npm run train`, `npm run exam`, `npm run test-site -- <site folder>`,
-`npm run design-check -- <site folder>`.
+`npm run design-check -- <site folder>`, `npm run security-check -- <site folder>`,
+`npm run live-check -- <address>`, `npm run backup -- clients/<id>`.
 
 ## Roadmap
 
@@ -269,11 +291,12 @@ Training and checks from the command line: `npm run train`, `npm run exam`, `npm
 
 - [x] 3D office: a Manhattan floor over Central Park built from real map data, with walking, rooms, live hand-offs,
       a floor plan, day and night light and office music
-- [x] The full pipeline from finding leads to the invoice, with 12 commands
+- [x] The full pipeline from finding leads to the invoice, with 14 commands
 - [x] 31 specialist agents with the studio's rules built in
 - [x] Free local brain (Ollama) with an optional cloud brain
 - [x] Review gates: code checks, compliance checker, reality checker, and a site tester in a real browser
 - [x] Training: lessons, worked examples, per-agent tests and an end-to-end marketplace exam
+- [x] Launch safety: security check, security headers, restore-tested backups and a live-site check
 - [x] Fix-an-existing-site flow that keeps the client's original
 - [x] First-run setup, fresh records for every new copy, and studio details read from one file
 
@@ -281,6 +304,7 @@ Training and checks from the command line: `npm run train`, `npm run exam`, `npm
 
 - [ ] Replies that read like a person wrote them, not like a list of facts
 - [ ] Fewer empty answers from the local model
+- [ ] An office report whose numbers are counted by code, not by the model (until then, trust the Pipeline tab)
 - [ ] Smooth frame rate while the local model is thinking
 - [ ] A visual check: the tester judges how a site looks, not only whether it works
 - [ ] Setup inside the app window instead of the terminal

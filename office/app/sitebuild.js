@@ -108,7 +108,7 @@ function cleanPlan(p, brief) { // code makes the plan safe to build, whatever th
   if (!pages.length || pages[0].slug !== 'index') pages.unshift({ slug: 'index', nav: 'Home', sections: ['hero', 'proof', 'services', 'steps', 'cta'] });
   const seen = new Set(); pages = pages.filter((x) => !seen.has(x.slug) && seen.add(x.slug));
   if (want) pages = pages.slice(0, want);
-  for (const pg of pages) { pg.sections = pg.sections.filter((s) => s !== 'hero'); pg.sections.unshift('hero'); if (pg.sections.length < 3) pg.sections.push(pg.slug === 'contact' ? 'contact' : 'cta'); }
+  for (const pg of pages) { pg.sections = pg.sections.filter((s) => s !== 'hero'); pg.sections.unshift('hero'); if (pg.sections.length < 3) pg.sections.push(pg.slug === 'contact' && !pg.sections.includes('contact') ? 'contact' : 'cta'); }
   if (!pages.some((x) => x.sections.includes('contact'))) { const last = pages[pages.length - 1]; if (pages.length > 1 && last.slug !== 'index') last.sections.splice(last.sections.includes('cta') ? last.sections.indexOf('cta') : last.sections.length, 0, 'contact'); else pages[0].sections.splice(pages[0].sections.length - (pages[0].sections.includes('cta') ? 1 : 0), 0, 'contact'); }
   return { big_idea: words(p && p.big_idea) || 'A site that feels like the business itself.', name: words(p && p.business_name), pages };
 }
@@ -137,6 +137,7 @@ async function claimCheck(c, ctx) { // the reality checker reads each sentence; 
 async function copy(type, ctx) {
   let note = '', last = null;
   for (let round = 1; round <= 3; round++) {
+    if (ctx.stopped && ctx.stopped()) return last;
     const c = await A.ask({ to: 'content-creator', title: `Write the ${type} section of ${ctx.page}`, schema: copySchema(type), temperature: 0.4, task:
 `Write the words for the "${type}" section on the "${ctx.page}" page of this business's website. Reply in JSON.
 ${type === 'hero' ? 'This hero is about ' + HINT.hero(ctx.page) + '.' + (ctx.heroes && ctx.heroes.length ? ' Other pages already open with: ' + ctx.heroes.map((h) => '"' + h + '"').join(', ') + '. Say something different.' : '') : HINT[type] || ''}
@@ -195,7 +196,8 @@ ${(c.marquee || []).length ? `<div class="marquee" aria-hidden="true"><div class
     case 'gallery': return `<section class="gallery reveal"><div class="wrap"><h2>${esc(c.title || 'Our work')}</h2><div class="gal">${(c.captions || ['Our work']).map((x, i) => photo(x, i)).join('')}</div></div></section>`;
     case 'contact': return `<section class="contact reveal" id="contact"><div class="wrap contact-in"><div><h2>${esc(c.title || 'Get in touch')}</h2><p>${txt(c.text, 'How customers can reach you')}</p>
 <p class="contact-alt">Phone: ${site.phone ? `<a href="tel:${esc(site.phone.replace(/[^\d+]/g, ''))}">${esc(site.phone)}</a>` : ph('Phone number')}<br>Email: ${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ph('Email address')}${site.area ? `<br>Area: ${esc(site.area)}` : ''}</p></div>
-<form class="form" name="contact" method="POST" data-netlify="true" action="thanks.html"><input type="hidden" name="form-name" value="contact">
+<form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" action="thanks.html"><input type="hidden" name="form-name" value="contact">
+<p class="trap" hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -428,13 +430,15 @@ function briefFacts(brief) {
   return { phone, email, area, hours };
 }
 
-async function buildSite(id, { step = () => {} } = {}) {
+async function buildSite(id, { step = () => {}, stopped = () => false } = {}) {
+  const halt = { ok: false, text: 'Stopped. No page was written, and the site that was there is unchanged.' };
   const dirs = fs.readdirSync(path.join(ROOT, 'clients')).filter((d) => d.startsWith(id)); if (!id || dirs.length !== 1) return { ok: false, text: `No single client folder starts with "${id}".` };
   const dir = path.join(ROOT, 'clients', dirs[0]); let brief = '';
   try { brief = fs.readFileSync(path.join(dir, 'brief.md'), 'utf8'); } catch { return { ok: false, text: `clients/${dirs[0]} has no brief.md to build from.` }; }
   PH.length = 0;
   A.step('ux-architect', 'Reading the brief and planning the pages');
   const p = cleanPlan(await plan(brief), brief);
+  if (stopped()) return halt;
   const f = briefFacts(brief);
   const site = { ...p, name: p.name || (/^#\s*(?:brief[:\s-]*)?(.+)$/im.exec(brief) || [])[1] || '', ...f };
   site.practice = /PRACTICE PROJECT/i.test(brief);
@@ -444,10 +448,11 @@ async function buildSite(id, { step = () => {} } = {}) {
   const s0 = await style(brief, site.big_idea) || {};
   const st = { mood: s0.mood === 'light' ? 'light' : 'dark', accent_hue: Number.isFinite(s0.accent_hue) ? s0.accent_hue % 360 : 30, base_hue: Number.isFinite(s0.base_hue) ? s0.base_hue % 360 : 60, display_font: DISPLAY[s0.display_font] ? s0.display_font : 'Fraunces', text_font: TEXT[s0.text_font] ? s0.text_font : 'Inter', shape: ['sharp', 'soft', 'round'].includes(s0.shape) ? s0.shape : 'soft', motif: MOTIFS.includes(s0.motif) ? s0.motif : 'lines', why: words(s0.why) };
   A.reply('ui-designer', 'office-manager', `${st.mood} theme, accent hue ${st.accent_hue}, ${st.display_font} with ${st.text_font}, ${st.shape} corners, ${st.motif} pattern. ${st.why}`);
-  const ctx = { brief: clientFacts(brief), idea: site.big_idea, name: site.name, heroes: [] };
+  if (stopped()) return halt;
+  const ctx = { brief: clientFacts(brief), idea: site.big_idea, name: site.name, heroes: [], stopped };
   const copies = {};
   const dedupe = (v, used) => (typeof v === 'string' ? v.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length < 6 || (used.has(norm(x)) ? false : used.add(norm(x)))).join(' ') : Array.isArray(v) ? v.map((x) => dedupe(x, used)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, dedupe(x, used)])) : v);
-  for (const pg of site.pages) { const used = new Set(); for (const t of pg.sections) { A.step('content-creator', `Writing the ${t} section of ${pg.slug}.html`); const c = copies[pg.slug + ':' + t] = await copy(t, { ...ctx, page: pg.slug }); if (t === 'hero' && c && c.headline) ctx.heroes.push(c.headline); copies[pg.slug + ':' + t] = dedupe(c, used); } }
+  for (const pg of site.pages) { const used = new Set(); for (const t of pg.sections) { A.step('content-creator', `Writing the ${t} section of ${pg.slug}.html`); const c = copies[pg.slug + ':' + t] = await copy(t, { ...ctx, page: pg.slug }); if (stopped()) return halt; if (t === 'hero' && c && c.headline) ctx.heroes.push(c.headline); copies[pg.slug + ':' + t] = dedupe(c, used); } }
   const hero = copies['index:hero'] || {};
   site.description = words(hero.lead).slice(0, 155) || `${site.name}: ${site.big_idea}`.slice(0, 155);
   site.tagline = words(hero.eyebrow);
@@ -460,6 +465,8 @@ async function buildSite(id, { step = () => {} } = {}) {
     fs.writeFileSync(path.join(out, pg.slug + '.html'), page(pg, site, body, st));
   }
   if (site.pages.some((x) => x.sections.includes('contact'))) fs.writeFileSync(path.join(out, 'thanks.html'), page({ slug: 'thanks', nav: 'Thank you' }, site, `<section class="hero"><div class="hero-art" aria-hidden="true"></div><div class="wrap hero-in"><h1>Thank <em>you</em>.</h1><p class="lead">Your message is on its way. We will get back to you soon.</p><a class="btn" href="index.html">Back to the home page</a></div></section>`, st));
+  // a real "not found" page: without one, some hosts answer every wrong address with the home page. Its links start at the root, because it can show at any address
+  fs.writeFileSync(path.join(out, '404.html'), page({ slug: '404', nav: 'Page not found' }, site, `<section class="hero"><div class="hero-art" aria-hidden="true"></div><div class="wrap hero-in"><h1>This page is <em>not here</em>.</h1><p class="lead">The address may be old or mistyped.</p><a class="btn" href="index.html">Go to the home page</a></div></section>`, st).replace(/(href|src)="(?!https?:|#|mailto:|tel:|\/)/g, '$1="/'));
   const idx = path.join(out, 'index.html'); fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('<!doctype html>', `<!doctype html>\n<!-- PLACEHOLDERS: ${PH.join('; ') || 'none'} -->`));
   fs.writeFileSync(path.join(out, 'styles.css'), css(st));
   fs.writeFileSync(path.join(out, 'script.js'), JS);
@@ -474,7 +481,7 @@ async function buildSite(id, { step = () => {} } = {}) {
 // Content check (code): every page must carry real words. A site with empty sections is not done, however good the design.
 function contentCheck(siteDir) {
   const fails = [];
-  for (const f of fs.readdirSync(siteDir).filter((x) => x.endsWith('.html') && x !== 'thanks.html')) {
+  for (const f of fs.readdirSync(siteDir).filter((x) => x.endsWith('.html') && !['thanks.html', '404.html'].includes(x))) {
     const h = fs.readFileSync(path.join(siteDir, f), 'utf8'), main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(h) || [])[1] || '';
     const vis = (x) => x.replace(/<(script|style|figure)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
     const n = vis(main).split(' ').filter((w) => /[a-z]/i.test(w)).length, min = f === 'index.html' ? 120 : 60;

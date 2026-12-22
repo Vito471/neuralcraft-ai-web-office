@@ -1,6 +1,6 @@
 {
   "name": "ai-web-office",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A local website studio: specialist agents find leads, build demo sites, draft proposals and test every site in a 3D office. You approve and send everything.",
   "private": true,
   "license": "AGPL-3.0-only",
@@ -17,6 +17,9 @@
     "train": "node office/app/train.js",
     "exam": "node office/app/fiverr-exam.js",
     "test-site": "node office/app/tools/site-test.js",
-    "design-check": "node office/app/tools/design-check.js"
+    "design-check": "node office/app/tools/design-check.js",
+    "security-check": "node office/app/tools/security-check.js",
+    "live-check": "node office/app/tools/live-check.js",
+    "backup": "node office/app/tools/backup.js"
   }
 }

@@ -246,6 +246,7 @@ function handle(e) {
   S.events.push(e);
   if (S.events.length > 3000) S.events.shift();
   const t = e.t;
+  if (e.job && e.ev !== 'job') for (const id of [e.agent, e.from, e.to]) if (id && id !== 'owner') agentInfo(id).job = e.job; // who works on which job
   switch (e.ev) {
     case 'session': setAgent('office-manager', 'working', 'Starting a session', t); break;
     case 'msg': {
@@ -278,7 +279,7 @@ function handle(e) {
     case 'say': setAgent('office-manager', 'working', e.text.split('\n')[0].slice(0, 140), t); addFeed(e); break;
     case 'job':
       if (e.state === 'started') { S.job = { id: e.job, text: e.text, started: new Date(t).getTime() }; setAgent('office-manager', 'working', 'Starting: ' + e.text, t); }
-      else { S.job = null; setAgent('office-manager', 'done', '', t); if (!S.replaying) toast(`Job ${e.state}: ${(e.text || '').slice(0, 160)}`); refreshFiles(); }
+      else { S.job = null; setAgent('office-manager', 'done', '', t); for (const a of [...S.agents.values()]) if (a.status === 'working' && a.job === e.job) setAgent(a.id, 'done', '', t); /* nobody keeps working on a job that ended */ if (!S.replaying) toast(`Job ${e.state}: ${(e.text || '').slice(0, 160)}`); refreshFiles(); }
       addFeed(e); paintChips(); if (!S.replaying && !$('#tab-training').hidden) renderTraining(); break;
   }
 }
@@ -384,10 +385,10 @@ function openLead(l) {
       if (!l[k]) continue;
       dl.append(el('dt', '', k.replace('_', ' ')), el('dd', '', l[k]));
     }
-    if (l.url) { dl.append(el('dt', '', 'post')); const dd = el('dd'); const a = el('a', '', l.url); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; dd.append(a); dl.append(dd); }
+    if (l.url) { dl.append(el('dt', '', 'post')); const dd = el('dd'); if (/^https?:\/\//i.test(l.url)) { const a = el('a', '', l.url); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; dd.append(a); } else dd.textContent = l.url; /* only web addresses are clickable */ dl.append(dd); }
     b.append(dl);
     const acts = el('div', 'actions');
-    for (const [p, label] of [['demo', '🎨 Build demo'], ['propose', '✉️ Draft proposal'], ['build', '🛠️ Build full site'], ['test-site', '🖱️ Test every button'], ['fix-site', '🔧 Fix client site'], ['qa', '🧪 QA'], ['deliver', '📦 Deliver']]) {
+    for (const [p, label] of [['demo', '🎨 Build demo'], ['propose', '✉️ Draft proposal'], ['build', '🛠️ Build full site'], ['test-site', '🖱️ Test every button'], ['fix-site', '🔧 Fix client site'], ['qa', '🧪 QA'], ['security', '🔒 Security check'], ['deliver', '📦 Deliver'], ['live-check', '🌐 Check live site']]) {
       const btn = el('button', '', label);
       btn.addEventListener('click', () => { $('#drawer').hidden = true; run({ preset: p, arg: l.id }); });
       acts.append(btn);

@@ -391,14 +391,49 @@ async function testSite(id) {
   return `${r.verdict}: ${must.length} must fix, ${should.length} should fix.`;
 }
 
+// ---------- Security before launch, and the check of the live site after it (code only, free in both modes) ----------
+function secure(site, o) { const S = require('./tools/security-check'); try { const w = S.writeHeaders(site); return { ...S.check(site, o), where: w.written ? w.where : '' }; } catch (e) { return { pass: false, fails: ['the security check crashed: ' + e.message], warns: [], where: '' }; } }
+const secText = (s) => `**Security check ${s.pass ? 'PASS' : 'FAIL'}**${s.where ? ` (security headers written to ${s.where})` : ''}${s.fails.length ? '\n\n**Must fix:**\n' + s.fails.map((x) => '- ' + x).join('\n') : ''}${s.warns.length ? '\n\n**Should fix:**\n' + s.warns.map((x) => '- ' + x).join('\n') : ''}`;
+function clientDir(id) { const d = fs.readdirSync(path.join(ROOT, 'clients')).filter((x) => x.startsWith(id)); return id && d.length === 1 ? d[0] : ''; }
+const stamp = () => `[${new Date().toISOString().slice(0, 16).replace('T', ' ')}]`;
+// /security <id>: the last gate before launch. Security, leftovers, the full site test with the headers on, and a backup.
+async function securityJob(id) {
+  const d = clientDir(id), dir = path.join(ROOT, 'clients', d), site = path.join(dir, 'site'); if (!d) return `No single client folder starts with "${id}".`; if (!fs.existsSync(path.join(site, 'index.html'))) return `clients/${d} has no site yet.`;
+  A.setContext({ job: ctx.job }); A.step('site-tester', 'Security check before launch: secrets, private files, forms, foreign scripts, leftovers');
+  const s = secure(site, { launch: true }); A.reply('site-tester', 'frontend-developer', secText(s));
+  A.step('site-tester', 'Testing the whole site again with the security headers switched on'); const t = await freshTest(site);
+  let b, err = ''; const ok = s.pass && t && t.verdict === 'PASS';
+  if (ok) { A.step('technical-writer', 'Making a backup and unpacking it again to prove it works'); try { b = require('./tools/backup').backup(dir); } catch (e) { err = e.message; } }
+  const ready = ok && !!b, must = t ? t.issues.filter((i) => i.level === 'fail') : [];
+  const text = `**${ready ? 'READY TO LAUNCH' : 'NOT READY'}**\n\n${secText(s)}\n\n**Site test with the headers on:** ${t ? t.verdict : 'did not run'}${must.length ? '\n' + must.map((i) => `- ${i.page} (${i.view}): ${i.what}`).join('\n') : ''}\n\n**Backup:** ${b ? `made and restore-tested (clients/${d}/backups/${b.zip}). Give the client a copy with the handover.` : err ? 'FAILED: ' + err : 'made once everything above passes'}`;
+  fs.mkdirSync(path.join(dir, 'qa'), { recursive: true }); fs.writeFileSync(path.join(dir, 'qa', 'security.md'), `# Security before launch — ${d}\n\n${stamp()}\n\n${text}\n`);
+  say(`## Security check — ${d}\n\n${text}${ready ? `\n\nAfter you launch it: **Check live site**, or type /live-check ${id} https://the-address` : ''}`);
+  log(`${stamp()} /security ${d} — ${ready ? 'ready to launch, backup made and restore-tested' : `NOT ready (${s.fails.length} security, ${must.length} site test${err ? ', backup failed' : ''})`}`);
+  return ready ? 'Ready to launch.' : 'Not ready to launch.';
+}
+// /live-check <id> [address]: after launch, from the outside.
+async function liveJob({ id, url }) {
+  const L = require('./tools/live-check'), d = clientDir(id), dir = path.join(ROOT, 'clients', d); if (!d) return `No single client folder starts with "${id}".`;
+  url = url || L.savedUrl(dir); if (!url) { const m = `Where is the site? Type: /live-check ${id} https://the-address`; say(m); return m; }
+  A.setContext({ job: ctx.job }); A.step('site-tester', `Checking ${url} from the outside: SSL, security headers, private files, every page, backup`);
+  const r = await L.liveCheck(url, { client: dir }); L.save(dir, r);
+  const list = (h, x) => (x.length ? `\n\n**${h}:**\n` + x.map((y) => '- ' + y).join('\n') : ''), text = `**${r.verdict}** — ${r.url}${list('Must fix', r.fails)}${list('Should fix', r.warns)}${list('Passed', r.passes)}${list('Notes', r.notes)}\n\nNot covered: whether a real form message arrives (send one yourself). Full report: clients/${d}/qa/live-check.md`;
+  A.reply('site-tester', r.fails.length ? 'frontend-developer' : 'office-manager', text); say(`## Live check — ${d}\n\n${text}`);
+  log(`${stamp()} /live-check ${d} ${r.url} — ${r.verdict} (${r.fails.length} must fix, ${r.warns.length} should fix)`);
+  return `${r.verdict}: ${r.fails.length} must fix, ${r.warns.length} should fix.`;
+}
+
 // ---------- Build site: the agents decide pages, words and style; code assembles; code checks; the fix loop repairs ----------
 async function buildSiteJob(id) {
   A.setContext({ job: ctx.job });
-  const r = await require('./sitebuild').buildSite(String(id || '').trim()); if (!r.ok) return r.text;
+  const r = await require('./sitebuild').buildSite(String(id || '').trim(), { stopped }); if (!r.ok) return r.text;
   const t0 = new Date().toISOString().slice(0, 16).replace('T', ' ');
   A.step('ui-finish-gate-reviewer', 'Running the design check on the new site');
   const dc = (() => { try { return require('./tools/design-check').check(r.site); } catch (e) { return { pass: false, fails: ['the design check crashed: ' + e.message], warns: [] }; } })();
   A.reply('ui-finish-gate-reviewer', 'frontend-developer', dc.pass ? `**Design check PASS** (${dc.modern} modern features, display type ${dc.maxRem}rem).${dc.warns.length ? '\nShould fix: ' + dc.warns.join('; ') : ''}` : '**Design check FAIL.** Must fix:\n' + dc.fails.map((f) => '- ' + f).join('\n'));
+  A.step('site-tester', 'Security check: secrets, private files, forms and foreign scripts; writing the security headers');
+  const sec = secure(r.site);
+  A.reply('site-tester', 'frontend-developer', secText(sec));
   A.step('reality-checker', 'Reading every page: is there real content in every section, or empty space?');
   const cc = require('./sitebuild').contentCheck(r.site);
   A.reply('reality-checker', 'content-creator', cc.pass ? '**Content check PASS**: every page and section has real text.' : '**Content check FAIL.** Not done:\n' + cc.fails.map((f) => '- ' + f).join('\n'));
@@ -408,13 +443,13 @@ async function buildSiteJob(id) {
     const dir = path.join(r.site, '..'), orig = path.join(dir, 'site-original'), held = path.join(dir, 'site-original.held');
     if (fs.existsSync(orig)) { fs.rmSync(held, { recursive: true, force: true }); fs.renameSync(orig, held); } // a client's own original site (from /fix-site) is put back afterwards
     fs.cpSync(r.site, orig, { recursive: true });
-    try { fixed = await fixSite(id); t = JSON.parse(fs.readFileSync(path.join(dir, 'qa', 'site-test.json'), 'utf8')); }
+    try { fixed = await fixSite(id); try { t = JSON.parse(fs.readFileSync(path.join(dir, 'qa', 'site-test.json'), 'utf8')); } catch { t = null; } }
     finally { fs.rmSync(orig, { recursive: true, force: true }); if (fs.existsSync(held)) fs.renameSync(held, orig); }
   }
-  const must = t ? t.issues.filter((i) => i.level === 'fail') : [], ok = dc.pass && cc.pass && t && t.verdict === 'PASS';
-  const text = `**${ok ? 'BUILT and PASSED' : 'BUILT, NOT PASSED'}** — clients/${r.dir}/site: ${r.pages} page(s), ${r.placeholders} placeholder(s) for the client.\n\nBig idea: ${r.idea}\n\n- Design check: ${dc.pass ? 'PASS' : 'FAIL — ' + dc.fails.join('; ')}\n- Content check: ${cc.pass ? 'PASS' : 'FAIL — ' + cc.fails.join('; ')}\n- Site test: ${t ? t.verdict + (t.checked ? ` (${t.checked.buttons} button clicks, ${t.checked.links} links, ${t.checked.forms} forms, ${t.checked.focus} keyboard stops)` : '') : 'did not run'}${must.length ? '\n' + must.map((i) => `  - ${i.page} (${i.view}): ${i.what}`).join('\n') : ''}${fixed ? '\n- Repairs: ' + fixed : ''}\n\nPlaceholders and launch steps: clients/${r.dir}/notes.md`;
+  const must = t ? t.issues.filter((i) => i.level === 'fail') : [], ok = dc.pass && cc.pass && sec.pass && t && t.verdict === 'PASS';
+  const text = `**${ok ? 'BUILT and PASSED' : 'BUILT, NOT PASSED'}** — clients/${r.dir}/site: ${r.pages} page(s), ${r.placeholders} placeholder(s) for the client.\n\nBig idea: ${r.idea}\n\n- Design check: ${dc.pass ? 'PASS' : 'FAIL — ' + dc.fails.join('; ')}\n- Content check: ${cc.pass ? 'PASS' : 'FAIL — ' + cc.fails.join('; ')}\n- Security check: ${sec.pass ? 'PASS, security headers written' : 'FAIL — ' + sec.fails.join('; ')}\n- Site test: ${t ? t.verdict + (t.checked ? ` (${t.checked.buttons} button clicks, ${t.checked.links} links, ${t.checked.forms} forms, ${t.checked.focus} keyboard stops)` : '') : 'did not run'}${must.length ? '\n' + must.map((i) => `  - ${i.page} (${i.view}): ${i.what}`).join('\n') : ''}${fixed ? '\n- Repairs: ' + fixed : ''}\n\nRead every headline and promise yourself before the client sees it: the checkers can miss a new promise made from the brief's own words ("we reply the same day" turning into "fixed the same day").\n\nPlaceholders and launch steps: clients/${r.dir}/notes.md`;
   say(`## Build site — ${r.dir}\n\n${text}`);
-  log(`[${t0}] /build-site ${r.dir} — ${ok ? 'built, design, content and site test PASS' : 'built, NOT passed'} (${r.pages} pages, ${r.placeholders} placeholders)`);
+  log(`[${t0}] /build-site ${r.dir} — ${ok ? 'built, design, content, security and site test PASS' : 'built, NOT passed'} (${r.pages} pages, ${r.placeholders} placeholders)`);
   return text;
 }
 
@@ -428,13 +463,13 @@ async function fiverrPaste(m) {
 function runPipeline(name, arg, { settings, onStart } = {}) {
   const id = 'J' + Date.now().toString(36);
   const brainLabel = `free local (${settings.localModel})`;
-  const text = name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' || name === 'build-site' ? `/${name} ${arg}` : '/qualify all';
+  const text = name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' || name === 'build-site' || name === 'security' ? `/${name} ${arg}` : name === 'live-check' ? `/live-check ${arg.id} ${arg.url}`.trim() : false ? `/${name} ${arg}` : '/qualify all';
   ctx = { job: id, stopped: false };
   const job = { id, text, started: Date.now(), brain: 'local', brainLabel, child: { stop: () => { ctx.stopped = true; } } };
   J.appendEvent({ ev: 'job', state: 'started', job: id, text, brain: brainLabel });
   J.appendEvent({ ev: 'msg', from: 'owner', to: 'office-manager', text });
   if (onStart) onStart(job);
-  const work = name === 'fiverr' ? fiverrPaste(arg) : name === 'build-site' ? buildSiteJob(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
+  const work = name === 'fiverr' ? fiverrPaste(arg) : name === 'build-site' ? buildSiteJob(arg) : name === 'security' ? securityJob(arg) : name === 'live-check' ? liveJob(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
   return work.then((result) => ({ ok: true, result }), (e) => ({ ok: false, result: String(e && e.stack || e) })).then(({ ok, result }) => {
     J.appendEvent({ ev: 'idle', agent: 'office-manager' });
     J.appendEvent({ ev: 'job', state: ctx.stopped ? 'stopped' : ok ? 'finished' : 'failed', job: id, brain: brainLabel, text: result, cost: 0, secs: Math.round((Date.now() - job.started) / 1000) });
@@ -443,4 +478,4 @@ function runPipeline(name, arg, { settings, onStart } = {}) {
   });
 }
 
-module.exports = { runPipeline, buildSiteJob, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };
+module.exports = { runPipeline, securityJob, liveJob, buildSiteJob, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };

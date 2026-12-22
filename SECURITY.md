@@ -2,6 +2,9 @@
 
 The office runs only on your own computer: the server listens on 127.0.0.1 and sends nothing home.
 
+Client sites open in the preview on their own port (4748), apart from the office itself, so a page inside a preview
+cannot read your records or start jobs. **Versions up to 0.2.0 did not have this: please update to 0.3.0 or newer.**
+
 ## Reporting a problem
 
 If you find a security problem (for example a way for a web page or a lead's post to make the office run commands,

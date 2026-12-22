@@ -60,7 +60,7 @@ async function ask({ from = 'office-manager', to, title, task, schema, show = tr
   } catch (e) { text = 'Error: ' + e.message; }
   let out = text;
   if (schema) { try { out = JSON.parse(text); } catch { out = null; } }
-  const shown = schema && out ? Object.entries(out).map(([k, v]) => `**${k}:** ${Array.isArray(v) ? v.join('; ') : v}`).join('\n') : text;
+  const shown = schema && out ? Object.entries(out).map(([k, v]) => `**${k}:** ${Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' ? Object.values(x).join(': ') : x)).join('; ') : v}`).join('\n') : text;
   ev({ ev: 'done', agent: to, text: '' });
   if (!quiet) ev({ ev: 'reply', from: to, to: from, text: String(shown).slice(0, 3000) });
   return out;

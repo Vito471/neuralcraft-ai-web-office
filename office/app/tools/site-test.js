@@ -14,6 +14,7 @@ const path = require('path');
 const http = require('http');
 const os = require('os');
 const { spawn } = require('child_process');
+const { parseHeaders } = require('./security-check');
 
 const SITE = path.resolve(process.argv[2] || '.');
 const SHOTS = process.argv.includes('--shots');
@@ -34,6 +35,7 @@ const add = (level, page, view, what) => { if (!issues.some((i) => i.page === pa
 // ---------- a tiny static server for the site folder ----------
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 function serve(ROOT = SITE) {
+  const hf = path.join(ROOT, '_headers'), headers = fs.existsSync(hf) ? parseHeaders(fs.readFileSync(hf, 'utf8')) : () => ({}); // the site is tested with its own security headers on, as the host will send them
   return new Promise((res) => {
     const srv = http.createServer((req, rsp) => {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -42,7 +44,7 @@ function serve(ROOT = SITE) {
       if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
       if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
       if (!fs.existsSync(f)) { rsp.writeHead(404); return rsp.end('not found'); }
-      rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
+      rsp.writeHead(200, { ...headers(p), 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(rsp);
     }).listen(0, '127.0.0.1', () => res(srv));
   });
@@ -89,9 +91,10 @@ async function openPage(cdp, view) {
     if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') events.errors.push('console.error: ' + d.params.args.map((a) => a.value || a.description || '').join(' ').slice(0, 200));
     if (d.method === 'Network.responseReceived' && d.params.response.status >= 400) events.failed.push(`${d.params.response.status} ${d.params.response.url}`);
     if (d.method === 'Network.loadingFailed' && !/ERR_ABORTED/.test(d.params.errorText)) events.failed.push(`${d.params.errorText} (${d.params.requestId})`);
+    if (d.method === 'Log.entryAdded' && /Content Security Policy/i.test(d.params.entry.text)) events.errors.push('the security policy (_headers) blocks something this page needs: ' + d.params.entry.text.slice(0, 220));
     if (d.method === 'Page.loadEventFired') events.loaded = true;
   });
-  await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable');
+  await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable'); await s('Log.enable');
   await s('Emulation.setDeviceMetricsOverride', { width: view.width, height: view.height, deviceScaleFactor: 1, mobile: view.mobile });
   if (view.mobile) await s('Emulation.setTouchEmulationEnabled', { enabled: true });
   const evalJs = async (expr) => { const r = await s('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text); return r.result.value; };
@@ -287,7 +290,7 @@ async function testPage(cdp, base, file, view) {
     // Links and anchors (desktop pass only; they are the same on phone)
     if (view.name === 'desktop') for (const l of d.links) {
       checked.links++;
-      if (/^\/(?!\/)/.test(l.href || '')) add('warn', P, view.name, `Link "${l.label}" goes to "${l.href}": that opens the top of the computer's drive when the site is opened as files. Use index.html or a relative path`);
+      if (P !== '404.html' && /^\/(?!\/)/.test(l.href || '')) add('warn', P, view.name, `Link "${l.label}" goes to "${l.href}": that opens the top of the computer's drive when the site is opened as files. Use index.html or a relative path`);
       const h = l.href || '';
       if (!h || h === '#') { add('fail', P, view.name, `Link "${l.label}" goes nowhere (href="${h}")`); continue; }
       if (/^javascript:/i.test(h)) { add('warn', P, view.name, `Link "${l.label}" uses javascript: (should be a button)`); continue; }

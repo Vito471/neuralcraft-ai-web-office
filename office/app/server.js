@@ -141,11 +141,10 @@ checkOllama();
 setInterval(checkOllama, 60000);
 function startJob(payload) {
   if (job) return { error: 'A job is already running. Stop it or wait for it to finish.' };
-  const settings = J.getSettings();
-  if (settings.brain === 'claude' && !cli.loggedIn) return { error: 'Claude is not signed in. Run "claude auth login" once in a terminal, or switch the brain to Free local.' };
-  if (settings.brain === 'local' && !ollama.running) return { error: 'Ollama is not running. Start the Ollama app (it is in your Start menu), then try again.' };
-  if (settings.brain === 'local' && !ollama.models.includes(settings.localModel)) return { error: `The local model "${settings.localModel}" is missing. Run: ollama create office-brain -f office/models/office-brain.Modelfile` };
-  const text = J.jobText(payload);
+  const settings = J.getSettings(), text = J.jobText(payload), codeOnly = /^\/(test-site|security|live-check)\s/.test(text || ''); // these need no AI at all
+  if (!codeOnly && settings.brain === 'claude' && !cli.loggedIn) return { error: 'Claude is not signed in. Run "claude auth login" once in a terminal, or switch the brain to Free local.' };
+  if (!codeOnly && settings.brain === 'local' && !ollama.running) return { error: 'Ollama is not running. Start the Ollama app (it is in your Start menu), then try again.' };
+  if (!codeOnly && settings.brain === 'local' && !ollama.models.includes(settings.localModel)) return { error: `The local model "${settings.localModel}" is missing. Run: ollama create office-brain -f office/models/office-brain.Modelfile` };
   if (!text) return { error: 'Nothing to run.' };
   { const m = /^fiverr(?: message)?(?: from)?\s+@?([\w.-]{2,40})\s*:\s*([\s\S]*)$/i.exec(text.trim()); if (m && (/^(username|user|name|their-?username)$/i.test(m[1]) || /paste (their|the) message|their message here/i.test(m[2]) || m[2].trim().length < 2)) return { error: 'That is the example, not a real message. Write the client\'s Fiverr name instead of "username" and paste their real message after the colon, for example: Fiverr from nora_plants: Hi, my site slides sideways on phones...' }; }
   J.runJob(text, { settings, onStart: (j) => { job = j; } }).then(() => { job = null; });
@@ -199,27 +198,51 @@ function siteScreen(id, res) {
   shooting.set(folder, job); return job.then(give);
 }
 function safeJoin(base, rel) {
-  const p = path.resolve(base, '.' + path.sep + decodeURIComponent(rel));
+  try { rel = decodeURIComponent(rel); } catch { return null; } // a broken address like /%ZZ is refused, not a crash
+  const p = path.resolve(base, '.' + path.sep + rel);
   return p.startsWith(base + path.sep) || p === base ? p : null;
 }
+const parseUrl = (req) => { try { return new URL(req.url, 'http://x'); } catch { return null; } }; // null for addresses like "//"
 function serveFile(res, p) {
   fs.stat(p, (e, st) => {
     if (e) return send(res, 404, 'Not found', 'text/plain');
     if (st.isDirectory()) return serveFile(res, path.join(p, 'index.html'));
     res.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    fs.createReadStream(p).pipe(res);
+    fs.createReadStream(p).on('error', () => res.destroy()).pipe(res); // a locked file must not stop the office
   });
 }
 function body(req) {
   return new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; if (b.length > 1e5) req.destroy(); }); req.on('end', () => { try { ok(JSON.parse(b || '{}')); } catch { ok({}); } }); });
 }
 
+// Client sites run their own code, so they are shown on a separate port. For the browser that is a different website:
+// a hacked client site can't read the office's files or give the agents orders.
+const PREVIEW_PORT = +PORT + 1, OWN_HOST = new RegExp(`^(127\\.0\\.0\\.1|localhost):${PORT}$`), OWN_ORIGIN = new RegExp(`^http://(127\\.0\\.0\\.1|localhost):${PORT}$`);
+let previewUp = false;
+function servePreview(p, res) {
+  const [, , folder, ...rest] = p.split('/');
+  const siteDir = safeJoin(path.join(ROOT, 'clients'), folder || '');
+  if (!siteDir) return send(res, 403, 'no', 'text/plain');
+  if (!rest.length) { res.writeHead(302, { Location: p + '/' }); return res.end(); }
+  const f = safeJoin(path.join(siteDir, 'site'), rest.join('/') || 'index.html');
+  return f ? serveFile(res, f) : send(res, 403, 'no', 'text/plain');
+}
+const previewServer = http.createServer((req, res) => {
+  if (!new RegExp(`^(127\\.0\\.0\\.1|localhost):${PREVIEW_PORT}$`).test(req.headers.host || '')) return send(res, 403, 'no', 'text/plain');
+  const u = parseUrl(req), p = u ? u.pathname : '';
+  return p.startsWith('/preview/') ? servePreview(p, res) : send(res, 404, 'Not found', 'text/plain');
+});
+previewServer.on('error', (e) => console.log(`Site previews: port ${PREVIEW_PORT} is not free (${e.code}); showing them closed off in the app instead.`));
+
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
+  const url = parseUrl(req);
+  if (!url) return send(res, 400, { error: 'bad address' });
   const p = url.pathname;
-  // Only this PC: reject requests from other origins.
+  // Only this PC, and only the app itself: no other website, and no client site we preview or test on another port.
+  if (!OWN_HOST.test(req.headers.host || '')) return send(res, 403, { error: 'forbidden' }); // a website whose name was pointed at this PC
   const origin = req.headers.origin;
-  if (req.method === 'POST' && origin && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin)) return send(res, 403, { error: 'forbidden' });
+  if (req.method === 'POST' && origin && !OWN_ORIGIN.test(origin)) return send(res, 403, { error: 'forbidden' });
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN'); res.setHeader('X-Content-Type-Options', 'nosniff');
 
   if (p === '/api/state') {
     return send(res, 200, { agents: agents(), leads: leads(), clients: clients(), events: readEvents(),
@@ -244,17 +267,14 @@ const server = http.createServer(async (req, res) => {
   if (p === '/api/cli' && req.method === 'POST') { checkCli(); return send(res, 200, { ok: true }); }
   if (p === '/api/screen') return siteScreen(url.searchParams.get('id') || '', res);
   if (p === '/api/file') {
-    const f = safeJoin(ROOT, url.searchParams.get('path') || '');
+    const f = safeJoin(ROOT, encodeURIComponent(url.searchParams.get('path') || ''));
     if (!f || !/^(clients|office|templates)[\\/]/.test(path.relative(ROOT, f)) || /[\\/]app[\\/]/.test(f)) return send(res, 403, { error: 'not allowed' });
     return fs.readFile(f, 'utf8', (e, t) => (e ? send(res, 404, { error: 'not found' }) : send(res, 200, { path: path.relative(ROOT, f), text: t.slice(0, 200000) })));
   }
   if (p.startsWith('/preview/')) {
-    const [, , folder, ...rest] = p.split('/');
-    const siteDir = safeJoin(path.join(ROOT, 'clients'), folder || '');
-    if (!siteDir) return send(res, 403, 'no', 'text/plain');
-    if (!rest.length) { res.writeHead(302, { Location: p + '/' }); return res.end(); }
-    const f = safeJoin(path.join(siteDir, 'site'), rest.join('/') || 'index.html');
-    return f ? serveFile(res, f) : send(res, 403, 'no', 'text/plain');
+    if (previewUp) { res.writeHead(302, { Location: `http://127.0.0.1:${PREVIEW_PORT}${p}${url.search}` }); return res.end(); }
+    res.setHeader('Content-Security-Policy', 'sandbox allow-scripts allow-forms allow-popups allow-modals'); // no second port: cut it off from the app this way
+    return servePreview(p, res);
   }
   if (p === '/api/music') return fs.readdir(MUSIC, (e, l) => send(res, 200, { songs: e ? [] : l.filter((f) => /\.(mp3|m4a|ogg|wav|flac)$/i.test(f)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) }));
   if (p.startsWith('/music/')) { const f = safeJoin(MUSIC, p.slice(7)); return f ? serveFile(res, f) : send(res, 404, 'Not found', 'text/plain'); }
@@ -271,5 +291,6 @@ if (process.argv.includes('--auto-exit')) {
   }, 30000);
 }
 
-server.listen(PORT, '127.0.0.1', () =>console.log(`AI Web Office running on http://127.0.0.1:${PORT}  (folder: ${ROOT})`));
+server.listen(PORT, '127.0.0.1', () => previewServer.listen(PREVIEW_PORT, '127.0.0.1', () => { previewUp = true; }));
+server.on('listening', () => console.log(`AI Web Office running on http://127.0.0.1:${PORT}  (folder: ${ROOT})`));
 server.on('error', (e) => { if (e.code === 'EADDRINUSE') { console.log(`Office already running on port ${PORT}.`); process.exit(0); } throw e; });

@@ -2,6 +2,34 @@
 
 All notable changes to the AI Web Office. Dates are in YYYY-MM-DD.
 
+## 0.3.0 — 2026-12-22
+
+**Security: please update from 0.2.0 or older.** In those versions a harmful page opened in the website preview could
+read the office's records and start jobs. Previews now run on their own port (4748), and the office refuses requests
+that come from any other page or address. If you cannot update yet, only preview sites you trust.
+
+New
+- `/security <id>`: the last gate before launch. It looks for secrets, private files, unsafe forms, risky scripts and
+  leftover placeholders, writes security headers for the common hosts, tests every page with those headers on, and
+  makes a backup that is unpacked again and compared.
+- `/live-check <id> <address>`: checks a launched site from the outside: certificate, https, headers, private files,
+  every page, mail records, and whether the live files are the tested ones. `--all` checks every launched site.
+- Both run without any model. Buttons for them are on each lead's card in the app.
+- New sites get a spam trap in the contact form and their own "page not found" page.
+
+Fixed
+- A malformed web address could stop the office server and lose the running job.
+- **Stop** now ends a full site build after its current step and leaves the old site alone.
+- Desks no longer show "working" long after a job has ended.
+- `restart-server.cmd` also restarts an office that was started with `npm start`.
+- Clear messages when the command-line tool or the local model is missing.
+- Small contact pages no longer get the form twice.
+- Links on leads open only if they are web links.
+
+Changed
+- The worked examples and tests in `office/training/` use made-up posts and businesses only.
+- `START-HERE.md` is rewritten for the current office.
+
 ## 0.2.0 — 2026-12-22
 
 - Full site builds in free mode: `/build <id>` on the local model now runs step by step. The ux-architect plans the
