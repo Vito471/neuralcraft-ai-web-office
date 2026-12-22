@@ -1,0 +1,42 @@
+[
+ {
+  "id": "mix",
+  "input": "Today: 2026-12-22\nid,status,next_action\nL-1,proposal-ready,Owner reviews and sends proposal.md\nL-2,sent,Wait for reply; follow up 2026-12-28\nL-3,replied,Answer their question about timing\nL-4,lost,\nL-5,qa-passed,Owner deploys to Netlify",
+  "want": [
+   "L-1",
+   "L-3",
+   "L-5"
+  ]
+ },
+ {
+  "id": "overdue",
+  "input": "Today: 2026-12-22\nid,status,next_action\nL-6,sent,Follow up 2026-12-20\nL-7,paid,\nL-8,building,frontend-developer is building the pages\nL-9,demo-built,Owner reviews the demo and sends outreach.md",
+  "want": [
+   "L-6",
+   "L-9"
+  ]
+ },
+ {
+  "id": "dates",
+  "input": "Today: 2026-12-22\nid,status,next_action\nL-10,sent,Follow up 2026-12-22\nL-11,sent,Follow up 2027-01-03\nL-12,delivered,Wait for the final payment\nL-13,new,Qualify the lead",
+  "want": [
+   "L-10"
+  ]
+ },
+ {
+  "id": "invoice",
+  "input": "Today: 2027-01-05\nid,status,next_action\nL-14,qualified,Build the demo\nL-15,replied,They asked about the price\nL-16,won,Owner sends invoice-1.md (deposit)",
+  "want": [
+   "L-15",
+   "L-16"
+  ]
+ },
+ {
+  "id": "new-dates",
+  "input": "Today: 2027-02-10\nid,status,next_action\nL-20,sent,Follow up 2027-02-09\nL-21,sent,Follow up 2027-02-14\nL-22,building,Build the pages\nL-23,replied,They asked for a call time",
+  "want": [
+   "L-20",
+   "L-23"
+  ]
+ }
+]

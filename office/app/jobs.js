@@ -48,6 +48,7 @@ const PRESETS = {
   outreach: (a) => `/outreach ${a}`,
   'test-site': (a) => `/test-site ${a}`,
   'fix-site': (a) => `/fix-site ${a}`,
+  'build-site': (a) => `/build-site ${a}`,
   build: (a) => `/build ${a}`,
   qa: (a) => `/qa ${a}`,
   deliver: (a) => `/deliver ${a}`,
@@ -115,6 +116,7 @@ function runJob(text, { settings = getSettings(), onStart, chat = true } = {}) {
   { const m = /^\/test-site\s+([LP]-[\w-]+)$/.exec(text.trim()); if (m) return require('./pipelines').runPipeline('test-site', m[1], { settings, onStart }); } // code only: free in both modes
   { const m = /^\/fix-site\s+([LP]-[\w-]+)/.exec(text.trim()); if (m) { keepOriginal(m[1]); if (settings.brain === 'local') return require('./pipelines').runPipeline('fix-site', m[1], { settings, onStart }); } }
   { const m = /^fiverr(?: message)?(?: from)?\s+@?([\w.-]{2,40})\s*:\s*([\s\S]{2,})$/i.exec(text.trim()); if (m) return require('./pipelines').runPipeline('fiverr', { user: m[1], text: m[2].trim() }, { settings, onStart }); } // "Fiverr from <user>: <their message>", pasted by the owner: free local agents draft the reply
+  { const m = /^\/(?:build-site|build)\s+([LP]-[\w-]+)/.exec(text.trim()); if (m && settings.brain === 'local') return require('./pipelines').runPipeline('build-site', m[1], { settings, onStart }); } // agents decide, code assembles
   if (settings.brain === 'local') { // free mode: lead search and scoring run as small, reliable steps
     const P = require('./pipelines');
     const t = text.trim();

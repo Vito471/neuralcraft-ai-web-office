@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-blue">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-informational">
+  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-informational">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
   <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-green">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-success">
@@ -95,7 +95,7 @@ new → qualified → demo-built → proposal-ready → sent → replied → won
 | First reply | `/outreach <id>` | `outreach.md`, ready for you to review and send |
 | Propose | `/propose <id>` | `proposal.md` with prices in the client's currency |
 | Free trial | `/trial <id>` | a small trial task so the client can judge the work |
-| Build | `/build <id>` | the full site |
+| Build | `/build <id>` | the full site (in free mode, a step-by-step build: the agents plan the pages, style and words, code assembles and checks them) |
 | Fix a site | `/fix-site <id>` | a repaired site (the original is kept) and a fix report |
 | QA | `/qa <id>` | a test report with desktop and phone screenshots |
 | Deliver | `/deliver <id>` | a handover note, a zip and launch steps |
@@ -126,8 +126,10 @@ The agents learn from their mistakes. `office/training/` holds:
 
 - **lessons:** rules each agent learned in training, added to its instructions;
 - **examples:** worked examples shown before each new question;
-- **tests and exams:** questions with checked answers, to measure each agent (`node office/app/train.js`, and the
-  end-to-end marketplace exam `node office/app/fiverr-exam.js`).
+- **tests and exams:** every agent has an exam with answers checked by code (`node office/app/train.js <agent>`),
+  plus the end-to-end marketplace exam `node office/app/fiverr-exam.js`. Agents that find problems must quote the
+  evidence, and the code checks the quote is really there. Cases whose id starts with `new-` were written after the
+  lessons, so a score on them is not flattered by a lesson written for that case.
 
 The training files use placeholders such as `{{STUDIO}}` and `{{OWNER_NAME}}`, which the app fills in from your own
 studio details.
@@ -251,7 +253,7 @@ The full rules are in `CLAUDE.md`. Please keep them if you change the office.
 |---|---|
 | **"Office already running on port 4747"** | The office is already open: go to http://127.0.0.1:4747. To use another port, set `OFFICE_PORT` (for example `OFFICE_PORT=4800 npm start`). |
 | **The "Free local" chip is red / jobs do nothing** | Start Ollama, then check that `ollama list` shows `office-brain`. If not, repeat install step 2. |
-| **Jobs are very slow** | The local model runs on your graphics card. With less than 8 GB of video memory it falls back to the processor, which is much slower. Close other heavy programs, or switch to the cloud brain for big jobs. |
+| **Jobs are very slow** | The local model runs on your graphics card. With less than 8 GB of video memory it falls back to the processor, which is much slower. Close other heavy programs, or switch to the cloud brain for big jobs. A full multi-page site build in free mode can take about an hour. |
 | **"Claude not signed in"** | Only needed for the optional cloud brain. In free mode you can ignore it. To sign in, run `claude` once in a terminal. |
 | **"Profile: N fields to fill"** | Open `office/business.md` and fill in every `[...]`: prices, payment method, business types. |
 | **The site tester cannot find a browser** | Install Google Chrome (or use Microsoft Edge on Windows). |
@@ -289,7 +291,8 @@ Training and checks from the command line: `npm run train`, `npm run exam`, `npm
 - [ ] Invoices with VAT notes, local date formats and late-payment terms
 - [ ] More languages for client sites and replies
 - [ ] A WordPress path for clients who want to edit their own site
-- [ ] More exams for more agents, with scores tracked over time
+- [ ] Scores tracked over time for every agent's exam
+- [ ] A reality check that also catches new promises made by recombining words from the brief
 - [ ] A video walkthrough and a step-by-step guide for first-time users
 
 ### Goal for 1.0

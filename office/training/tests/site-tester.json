@@ -1,0 +1,52 @@
+[
+ {
+  "id": "404",
+  "input": "Desktop: clicked \"Book now\", it opened /book.html which returned 404. Phone 375: page is 375px wide, no sideways scroll. Tab key: clear outline on every stop. All images load. Form shows a thank-you page.",
+  "want": [
+   "broken-link"
+  ]
+ },
+ {
+  "id": "phone-menu",
+  "input": "Phone 375: the page is 412px wide and slides sideways. Clicked the \"Menu\" button: nothing happened, no menu opened, no error. All links open. Form shows a thank-you page.",
+  "want": [
+   "horizontal-scroll",
+   "dead-button"
+  ]
+ },
+ {
+  "id": "form-dark",
+  "input": "Sent the contact form: the page reloaded to the same empty form, no message shown. Footer text is #2b2b2b on a #2e2e2e background. All links open.",
+  "want": [
+   "form-no-feedback",
+   "unreadable-text"
+  ]
+ },
+ {
+  "id": "clean",
+  "input": "All 12 links open. Form sent, thank-you page shown. Phone 375: no sideways scroll. Tab key: outline visible on every stop. All 8 images load.",
+  "want": []
+ },
+ {
+  "id": "focus-image",
+  "input": "Tab key: moved through 9 stops but no outline is visible on any of them. Image team.jpg: request failed (404), broken image icon shown. All links open. Form shows thank-you.",
+  "want": [
+   "focus-invisible",
+   "missing-image"
+  ]
+ },
+ {
+  "id": "file-path",
+  "input": "Clicked the \"Our work\" link: the browser opened file:///D:/sites/work.html. All images load. Form shows a thank-you page. No sideways scroll.",
+  "want": [
+   "broken-link"
+  ]
+ },
+ {
+  "id": "new-two",
+  "input": "Clicked \"Gallery\": opened file:///C:/Users/site/gallery.html. Phone 375: page is 375px wide. Tab key: outline visible. Image hero.jpg loads. Form: thank-you page shown.",
+  "want": [
+   "broken-link"
+  ]
+ }
+]

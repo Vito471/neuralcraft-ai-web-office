@@ -1,0 +1,53 @@
+[
+ {
+  "id": "shop-basics",
+  "input": "<html><head><title>Fern & Frond</title></head><body><h1>Plants</h1><img src=\"fern.jpg\"><a href=\"care.html\">Click here</a></body></html>",
+  "want": [
+   "no-lang",
+   "missing-alt",
+   "vague-link"
+  ]
+ },
+ {
+  "id": "form-icons",
+  "input": "<html lang=\"en\"><body><h1>Join</h1><form><input type=\"email\" placeholder=\"Email\"><button type=\"submit\"><svg aria-hidden=\"true\" viewBox=\"0 0 10 10\"><path d=\"M0 5h10\"/></svg></button></form></body></html>",
+  "want": [
+   "missing-label",
+   "no-button-name"
+  ]
+ },
+ {
+  "id": "contrast-headings",
+  "input": "<html lang=\"en\"><head><style>.note{color:#9a9a9a;background:#a5a5a5}</style></head><body><h1>Hours</h1><h4>Winter</h4><p class=\"note\">Opening hours change in winter.</p></body></html>",
+  "want": [
+   "low-contrast",
+   "heading-skip"
+  ]
+ },
+ {
+  "id": "clean",
+  "input": "<html lang=\"en\"><body><h1>Bakery</h1><h2>Menu</h2><img src=\"loaf.jpg\" alt=\"Sourdough loaf on a board\"><label for=\"n\">Name</label><input id=\"n\"><a href=\"menu.html\">See the full menu</a></body></html>",
+  "want": []
+ },
+ {
+  "id": "tiny-tabindex",
+  "input": "<html lang=\"en\"><body><h1>Offers</h1><a href=\"#top\" style=\"display:block;width:16px;height:16px\" aria-label=\"Back to top\">↑</a><div tabindex=\"3\">Winter offer</div></body></html>",
+  "want": [
+   "small-target",
+   "positive-tabindex"
+  ]
+ },
+ {
+  "id": "decorative-ok",
+  "input": "<html lang=\"en\"><body><h1>Contact</h1><img src=\"divider.svg\" alt=\"\"><button aria-label=\"Open menu\"><svg aria-hidden=\"true\" viewBox=\"0 0 10 10\"></svg></button><label>Phone <input type=\"tel\"></label></body></html>",
+  "want": []
+ },
+ {
+  "id": "new-mixed",
+  "input": "<html lang=\"en\"><head><style>.tag{color:#c8c8c8;background:#d2d2d2}.x{width:18px;height:18px}</style></head><body><h1>Shop</h1><h2>Sale</h2><span class=\"tag\">Ends Friday</span><a class=\"x\" href=\"cart.html\" aria-label=\"Cart\">🛒</a><img src=\"logo.png\" alt=\"Fern & Frond logo\"></body></html>",
+  "want": [
+   "low-contrast",
+   "small-target"
+  ]
+ }
+]

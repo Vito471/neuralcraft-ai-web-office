@@ -1,0 +1,68 @@
+[
+ {
+  "id": "plants",
+  "input": "Eco plant shop. They want a fresh green look, light and airy.",
+  "idea": "Leaves in morning light: fresh, calm, growing.",
+  "expect": {
+   "mood": "light",
+   "hue": [
+    90,
+    170
+   ]
+  }
+ },
+ {
+  "id": "bar",
+  "input": "Late-night cocktail bar. They want it dark and moody. Brand colour: deep purple.",
+  "idea": "Velvet and neon after midnight.",
+  "expect": {
+   "mood": "dark",
+   "hue": [
+    270,
+    330
+   ]
+  }
+ },
+ {
+  "id": "law",
+  "input": "Law firm: plain, trustworthy, serious. Brand colour: navy blue.",
+  "idea": "Brownstone steps and steady advice.",
+  "expect": {
+   "hue": [
+    215,
+    270
+   ],
+   "shape": [
+    "sharp",
+    "soft"
+   ]
+  }
+ },
+ {
+  "id": "swim",
+  "input": "Kids' swimming school, playful and friendly. Brand colour: bright orange.",
+  "idea": "Splashes and sunshine at the pool.",
+  "expect": {
+   "hue": [
+    15,
+    65
+   ],
+   "shape": [
+    "round",
+    "soft"
+   ]
+  }
+ },
+ {
+  "id": "bakery",
+  "input": "Bakery with a wood-fired oven. The owner hates dark websites.",
+  "idea": "Flour dust and morning light from the oven door.",
+  "expect": {
+   "mood": "light",
+   "hue": [
+    340,
+    75
+   ]
+  }
+ }
+]

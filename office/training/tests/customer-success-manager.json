@@ -1,0 +1,37 @@
+[
+ {
+  "id": "form-broken",
+  "input": "Hi! The contact form on the site you delivered does not send, it shows an error.",
+  "want": "support"
+ },
+ {
+  "id": "new-page",
+  "input": "Could you add a new page for our catering service, with its own form?",
+  "want": "change"
+ },
+ {
+  "id": "refund",
+  "input": "I want my deposit back, this is not what I asked for.",
+  "want": "owner"
+ },
+ {
+  "id": "thanks",
+  "input": "The site looks great, thank you so much!",
+  "want": "thanks"
+ },
+ {
+  "id": "legal",
+  "input": "My lawyer says the privacy page is wrong and we could be fined. Who is responsible for this?",
+  "want": "owner"
+ },
+ {
+  "id": "typo",
+  "input": "The phone number on the Contact page has one wrong digit. The agreement said you fix mistakes for 30 days.",
+  "want": "support"
+ },
+ {
+  "id": "new-chargeback",
+  "input": "The new menu page is missing the dessert section. Also my card company says there is a charge I do not recognise from you.",
+  "want": "owner"
+ }
+]

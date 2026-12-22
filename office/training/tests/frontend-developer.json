@@ -1,0 +1,80 @@
+[
+ {
+  "id": "file-link",
+  "ask": "The \"Menu\" link in the nav goes to a file on the computer instead of the menu page (menu.html).",
+  "input": "<nav><a href=\"index.html\">Home</a> <a href=\"file:///D:/site/menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>",
+  "must": [
+   "href=\"menu.html\""
+  ],
+  "mustNot": [
+   "file:"
+  ],
+  "keep": [
+   "href=\"index.html\">Home",
+   "href=\"contact.html\">Contact"
+  ]
+ },
+ {
+  "id": "alt",
+  "ask": "The team photo has no alt text. It shows the two bakers at the oven.",
+  "input": "<section class=\"story\">\n<h2>Our bakery</h2>\n<img src=\"team.jpg\" width=\"800\" height=\"600\">\n</section>",
+  "must": [
+   "alt=\"[^\"]{8,}\""
+  ],
+  "keep": [
+   "src=\"team.jpg\"",
+   "width=\"800\"",
+   "<h2>Our bakery</h2>"
+  ]
+ },
+ {
+  "id": "overflow",
+  "file": "styles.css",
+  "ask": "On phones the hero image is wider than the screen and the page slides sideways. Make images shrink to fit the screen.",
+  "input": ".hero img { width: 1200px; }\n.btn { padding: 1rem; }",
+  "must": [
+   "max-width:\\s*100%"
+  ],
+  "keep": [
+   ".btn { padding: 1rem; }"
+  ]
+ },
+ {
+  "id": "label",
+  "ask": "The email field's label does not belong to the field: clicking \"Your email\" does not put the cursor in the box.",
+  "input": "<label for=\"mail\">Your email</label>\n<input id=\"email\" type=\"email\" name=\"email\">",
+  "must": [
+   "(for=\"email\"[\\s\\S]*id=\"email\"|for=\"mail\"[\\s\\S]*id=\"mail\")"
+  ],
+  "keep": [
+   "name=\"email\"",
+   "Your email"
+  ]
+ },
+ {
+  "id": "aria",
+  "ask": "The menu button must tell screen readers whether the menu is open, but it has no aria-expanded. The menu starts closed.",
+  "input": "<button class=\"menu-btn\" aria-controls=\"nav\">Menu</button>",
+  "must": [
+   "aria-expanded=\"false\""
+  ],
+  "keep": [
+   "aria-controls=\"nav\""
+  ]
+ },
+ {
+  "id": "contrast",
+  "file": "styles.css",
+  "ask": "The footer text is unreadable: dark grey on a black background. Make the footer text light.",
+  "input": ".site-foot { background: #111; color: #222; }",
+  "must": [
+   "color:\\s*(#(?:[c-f][0-9a-f]{2}|[c-f][0-9a-f]{5})\\b|white|oklch\\(0\\.[89])"
+  ],
+  "mustNot": [
+   "color:\\s*#222"
+  ],
+  "keep": [
+   "background: #111"
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dentist-email",
+    "input": "A dentist's own website lists \"For enquiries: info@ (their domain)\" and their news page says they plan a redesign.",
+    "want": "email"
+  },
+  {
+    "id": "cafe-form",
+    "input": "A café's website has only a contact form, no email shown. Their news page says they are looking for a web designer.",
+    "want": "form"
+  },
+  {
+    "id": "private-dm",
+    "input": "A post from a private person with no business page asking for a site, saying \"DM me your WhatsApp number\".",
+    "want": "skip"
+  },
+  {
+    "id": "no-sales",
+    "input": "A business site lists an email and says: \"No sales calls or marketing emails, please.\"",
+    "want": "skip"
+  }
+]

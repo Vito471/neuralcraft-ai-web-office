@@ -1,0 +1,2 @@
+- Anything about lawyers, fines, legal risk, refunds, deposits or complaints goes to the owner, even when it also mentions a fix.
+- Card disputes, unknown charges, chargebacks and any money question go to the owner, even when the message also asks for a fix.

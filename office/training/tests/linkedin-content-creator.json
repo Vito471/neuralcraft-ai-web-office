@@ -1,0 +1,35 @@
+[
+ {
+  "id": "wip",
+  "input": "{{STUDIO}} is a new web studio and a work in progress. This week we finished a practice site for a fictional bike workshop: 4 pages and a booking form, tested on phone and desktop. We are looking for our first real clients: small businesses that need a simple, fast site.",
+  "must": [
+   "practice|fictional",
+   "work in progress|new studio|just started|starting out|\\bis new\\b|\\bare new\\b|we.re new"
+  ]
+ },
+ {
+  "id": "testing",
+  "input": "We added a step to how we work: before a site is called done, every button, link and form on it is clicked and checked on a phone and a desktop.",
+  "must": [
+   "button|link|form"
+  ]
+ },
+ {
+  "id": "demo-offer",
+  "input": "We are offering a free homepage demo to the first 3 small businesses that reply. No obligation.",
+  "must": [
+   "free",
+   "demo"
+  ],
+  "mustNot": [
+   "guarantee"
+  ]
+ },
+ {
+  "id": "lesson",
+  "input": "Lesson learned: a site we fixed had white text on a white background in one section. Now every site gets a contrast check before it is delivered.",
+  "must": [
+   "contrast"
+  ]
+ }
+]

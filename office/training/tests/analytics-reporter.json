@@ -1,0 +1,37 @@
+[
+ {
+  "id": "ctr",
+  "input": "A gig had 204 impressions and 3 clicks. What is the click-through rate in %?",
+  "want": 1.5
+ },
+ {
+  "id": "growth",
+  "input": "Last week 1,250 visitors, this week 1,500. What is the change in %?",
+  "want": 20
+ },
+ {
+  "id": "conversion",
+  "input": "The site had 800 visitors and 12 contact form sends. What is the conversion rate in %?",
+  "want": 1.5
+ },
+ {
+  "id": "aov",
+  "input": "Three orders: 290, 750 and 140 euros. What is the average order value in euros?",
+  "want": 393.3
+ },
+ {
+  "id": "bounce",
+  "input": "340 of 1,000 sessions left after one page. What is the bounce rate in %?",
+  "want": 34
+ },
+ {
+  "id": "new-ctr",
+  "input": "An ad was shown 2,500 times and clicked 45 times. What is the click-through rate in %?",
+  "want": 1.8
+ },
+ {
+  "id": "new-avg",
+  "input": "Project sizes: 4, 5, 3 and 8 pages. What is the average number of pages?",
+  "want": 5
+ }
+]

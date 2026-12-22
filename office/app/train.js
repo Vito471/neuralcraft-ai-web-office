@@ -126,6 +126,7 @@ const CHECK = {
 };
 
 Object.assign(CHECK, require('./exams').CHECK);
+for (const [k, v] of Object.entries(require('./exams2').CHECK)) if (!CHECK[k]) CHECK[k] = v; // exams for the agents that had none
 
 async function testAgent(agent, { bare = false, job = null, onProgress } = {}) {
   const cases = loadJSON(path.join(DIR, 'tests', agent + '.json'), []);

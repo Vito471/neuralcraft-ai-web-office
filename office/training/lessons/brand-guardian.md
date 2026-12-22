@@ -1,0 +1,2 @@
+- Saying we have room for new projects, or that we are new, is not a claim. A fake claim is past clients, years, reviews, awards or results we do not have.
+- Check the studio name letter by letter against the real one; a different name is wrong-name even if it sounds similar.

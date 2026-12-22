@@ -1,11 +1,16 @@
 {
   "name": "ai-web-office",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A local website studio: specialist agents find leads, build demo sites, draft proposals and test every site in a 3D office. You approve and send everything.",
   "private": true,
   "license": "AGPL-3.0-only",
-  "repository": { "type": "git", "url": "https://github.com/Vito471/neuralcraft-ai-web-office.git" },
-  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vito471/neuralcraft-ai-web-office.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "setup": "node office/app/setup.js",
     "start": "node office/app/server.js",

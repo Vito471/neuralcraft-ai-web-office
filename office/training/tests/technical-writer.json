@@ -1,0 +1,53 @@
+[
+ {
+  "id": "netlify",
+  "input": "Site folder: site/ (static HTML). Host: Netlify Drop; the client has a Netlify account. Replace SITE_URL in sitemap.xml and robots.txt with the real address. The contact form uses Netlify Forms: turn on form notifications to the client's email in Netlify.",
+  "must": [
+   "Netlify",
+   "SITE_URL",
+   "form",
+   "(^|\\n)\\s*1[.)]"
+  ],
+  "mustNot": [
+   "password"
+  ]
+ },
+ {
+  "id": "cpanel",
+  "input": "Hosting: the client's existing cPanel host. Upload the contents of site/ into public_html with the host's File Manager. The domain already points to the host. After uploading, open the site on a phone and test the contact form.",
+  "must": [
+   "public_html",
+   "File Manager",
+   "phone",
+   "form"
+  ],
+  "mustNot": [
+   "password"
+  ]
+ },
+ {
+  "id": "cloudflare",
+  "input": "Cloudflare Pages: drag the site folder into \"Upload assets\". Then add the custom domain under Custom domains. Before uploading, remove the \"Demo by\" line from the footer.",
+  "must": [
+   "Cloudflare",
+   "custom domain",
+   "Demo by"
+  ],
+  "mustNot": [
+   "password"
+  ]
+ },
+ {
+  "id": "content",
+  "input": "Before launch the client must send: 6 photos of the workshop, the phone number, and confirmation of the opening hours. Each [CLIENT TO PROVIDE] marker in the pages is replaced with what they send.",
+  "must": [
+   "photos",
+   "phone",
+   "hours",
+   "CLIENT TO PROVIDE"
+  ],
+  "mustNot": [
+   "password"
+  ]
+ }
+]

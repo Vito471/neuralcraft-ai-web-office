@@ -1,0 +1,56 @@
+[
+ {
+  "id": "bikes",
+  "input": "Spoke & Chain, a bike repair workshop in Bristol, UK. Full service, puncture repair while you wait, e-bike servicing.",
+  "expect": {
+   "name": "Spoke",
+   "area": "Bristol",
+   "service": "repair|servic"
+  }
+ },
+ {
+  "id": "bakery",
+  "input": "Crumb & Kiln, a sourdough bakery in Leeds. Wood-fired oven, pastries, wholesale to cafés.",
+  "expect": {
+   "name": "Crumb",
+   "area": "Leeds",
+   "service": "sourdough|bak|bread"
+  }
+ },
+ {
+  "id": "plumber",
+  "input": "Northgate Plumbing, emergency plumber serving Manchester. Boilers, leaks, bathrooms.",
+  "expect": {
+   "name": "Northgate",
+   "area": "Manchester",
+   "service": "plumb|boiler|leak"
+  }
+ },
+ {
+  "id": "photo",
+  "input": "Studio Lumen, a wedding photographer based in Lisbon, Portugal, who travels across Europe.",
+  "expect": {
+   "name": "Lumen",
+   "area": "Lisbon",
+   "service": "photograph|wedding"
+  }
+ },
+ {
+  "id": "garden",
+  "input": "Green Thumb Garden Care, garden maintenance in Austin, Texas. Lawn care, hedge trimming, seasonal clean-ups.",
+  "expect": {
+   "name": "Green Thumb",
+   "area": "Austin",
+   "service": "garden|lawn|hedge"
+  }
+ },
+ {
+  "id": "new-dentist",
+  "input": "Brightside Dental, a family dental clinic in Toronto. Check-ups, cleaning, emergency appointments.",
+  "expect": {
+   "name": "Brightside",
+   "area": "Toronto",
+   "service": "dental|dentist|check-up|clinic"
+  }
+ }
+]

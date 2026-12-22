@@ -1,0 +1,64 @@
+[
+ {
+  "id": "es-en",
+  "ask": "Translate into English.",
+  "input": "Hola, necesito una página web para mi panadería en Valencia. ¿Pueden entregarla antes del jueves? Tengo un presupuesto de 400 euros.",
+  "must": [
+   "Valencia",
+   "Thursday",
+   "400",
+   "bakery"
+  ],
+  "max": 60
+ },
+ {
+  "id": "de-en",
+  "ask": "Translate into English.",
+  "input": "Guten Tag, unser Kontaktformular funktioniert seit Montag nicht mehr. Können Sie das bis Freitag reparieren?",
+  "must": [
+   "contact form",
+   "Monday",
+   "Friday"
+  ],
+  "max": 50
+ },
+ {
+  "id": "fr-en",
+  "ask": "Translate into English.",
+  "input": "Bonjour, nous voulons trois pages : accueil, services et contact. Le logo est déjà prêt.",
+  "must": [
+   "three|3",
+   "home",
+   "services",
+   "contact",
+   "logo"
+  ],
+  "max": 45
+ },
+ {
+  "id": "sq-en",
+  "ask": "Translate into English.",
+  "input": "Përshëndetje, kam nevojë për një faqe interneti për restorantin tim në Tiranë. A mund ta bëni brenda dy javëve?",
+  "must": [
+   "restaurant",
+   "Tiran",
+   "(two|2) weeks"
+  ],
+  "max": 50
+ },
+ {
+  "id": "en-es",
+  "ask": "Translate into Spanish.",
+  "input": "Hi Ana, your site is ready. Please check it by Friday and send us your photos.",
+  "must": [
+   "Ana",
+   "viernes",
+   "fotos"
+  ],
+  "mustNot": [
+   "Friday",
+   "photos"
+  ],
+  "max": 45
+ }
+]

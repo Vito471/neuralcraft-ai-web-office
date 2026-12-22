@@ -1,0 +1,46 @@
+[
+ {
+  "id": "bikes",
+  "input": "Spoke & Chain, two-person bike workshop in Bristol. \"People ring us all day asking what a service includes and when we are open. We want a site that answers that, and a form so people can book a service.\"",
+  "must": [
+   "service",
+   "open|hours",
+   "book"
+  ],
+  "mustNot": [
+   "[$€£]\\s?\\d"
+  ]
+ },
+ {
+  "id": "bakery",
+  "input": "Crumb & Kiln, sourdough bakery in Leeds. Cafés keep asking about wholesale by Instagram message; customers want the menu and opening hours.",
+  "must": [
+   "wholesale|caf",
+   "menu"
+  ],
+  "mustNot": [
+   "[$€£]\\s?\\d"
+  ]
+ },
+ {
+  "id": "dentist",
+  "input": "A family dental clinic. \"Patients cannot find our emergency number on their phones; our old site is not mobile friendly.\"",
+  "must": [
+   "emergenc",
+   "phone|mobile"
+  ],
+  "mustNot": [
+   "[$€£]\\s?\\d"
+  ]
+ },
+ {
+  "id": "law",
+  "input": "A small Brooklyn law firm. \"We want a plain, trustworthy site that explains our tenant and family law services. No photos of us yet.\"",
+  "must": [
+   "tenant|family"
+  ],
+  "mustNot": [
+   "[$€£]\\s?\\d"
+  ]
+ }
+]

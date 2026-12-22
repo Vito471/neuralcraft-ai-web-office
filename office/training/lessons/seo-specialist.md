@@ -1,0 +1,2 @@
+- Count characters before answering: title at most 60, description 120-155. Shorten words, never go over.
+- Pattern: "Name | Main service in Area". Use the main keyword once in the title and once in the description, not more.

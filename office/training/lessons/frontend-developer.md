@@ -24,3 +24,5 @@
 - Give a form field a visible <label for="..."> like the other fields, not only an aria-label.
 - Touch only what the report lists. Pictures, words, links and colours that were fine stay exactly as they were. Change one rule in the CSS, not the same colour in two places.
 - On a fix order, site-original/ holds the client's site as it arrived. Read it to see how a thing was. Never edit it.
+
+- The "find" text must be copied character for character from the file, including quotes and spaces. Copy one whole short line or tag; never shorten it with "…" or retype it.

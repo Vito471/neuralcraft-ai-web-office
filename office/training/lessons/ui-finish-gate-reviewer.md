@@ -1,0 +1,3 @@
+- Report only problems the notes actually describe. If the notes do not mention motion or card style, that is not a problem: say nothing about it.
+- A big headline (64px or more), a bento grid and a moving element already meet those rules: never flag them.
+- Client logos, "as seen in" strips, ratings or quotes the brief does not provide are invented-review.

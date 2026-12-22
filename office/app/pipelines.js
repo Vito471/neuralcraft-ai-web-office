@@ -391,6 +391,33 @@ async function testSite(id) {
   return `${r.verdict}: ${must.length} must fix, ${should.length} should fix.`;
 }
 
+// ---------- Build site: the agents decide pages, words and style; code assembles; code checks; the fix loop repairs ----------
+async function buildSiteJob(id) {
+  A.setContext({ job: ctx.job });
+  const r = await require('./sitebuild').buildSite(String(id || '').trim()); if (!r.ok) return r.text;
+  const t0 = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  A.step('ui-finish-gate-reviewer', 'Running the design check on the new site');
+  const dc = (() => { try { return require('./tools/design-check').check(r.site); } catch (e) { return { pass: false, fails: ['the design check crashed: ' + e.message], warns: [] }; } })();
+  A.reply('ui-finish-gate-reviewer', 'frontend-developer', dc.pass ? `**Design check PASS** (${dc.modern} modern features, display type ${dc.maxRem}rem).${dc.warns.length ? '\nShould fix: ' + dc.warns.join('; ') : ''}` : '**Design check FAIL.** Must fix:\n' + dc.fails.map((f) => '- ' + f).join('\n'));
+  A.step('reality-checker', 'Reading every page: is there real content in every section, or empty space?');
+  const cc = require('./sitebuild').contentCheck(r.site);
+  A.reply('reality-checker', 'content-creator', cc.pass ? '**Content check PASS**: every page and section has real text.' : '**Content check FAIL.** Not done:\n' + cc.fails.map((f) => '- ' + f).join('\n'));
+  A.step('site-tester', 'Testing every button, link, form and keyboard stop of the new site, desktop and phone');
+  let t = await freshTest(r.site), fixed = '';
+  if (t && t.verdict !== 'PASS') { // repair rounds: the same loop as /fix-site, the first build counts as the original
+    const dir = path.join(r.site, '..'), orig = path.join(dir, 'site-original'), held = path.join(dir, 'site-original.held');
+    if (fs.existsSync(orig)) { fs.rmSync(held, { recursive: true, force: true }); fs.renameSync(orig, held); } // a client's own original site (from /fix-site) is put back afterwards
+    fs.cpSync(r.site, orig, { recursive: true });
+    try { fixed = await fixSite(id); t = JSON.parse(fs.readFileSync(path.join(dir, 'qa', 'site-test.json'), 'utf8')); }
+    finally { fs.rmSync(orig, { recursive: true, force: true }); if (fs.existsSync(held)) fs.renameSync(held, orig); }
+  }
+  const must = t ? t.issues.filter((i) => i.level === 'fail') : [], ok = dc.pass && cc.pass && t && t.verdict === 'PASS';
+  const text = `**${ok ? 'BUILT and PASSED' : 'BUILT, NOT PASSED'}** — clients/${r.dir}/site: ${r.pages} page(s), ${r.placeholders} placeholder(s) for the client.\n\nBig idea: ${r.idea}\n\n- Design check: ${dc.pass ? 'PASS' : 'FAIL — ' + dc.fails.join('; ')}\n- Content check: ${cc.pass ? 'PASS' : 'FAIL — ' + cc.fails.join('; ')}\n- Site test: ${t ? t.verdict + (t.checked ? ` (${t.checked.buttons} button clicks, ${t.checked.links} links, ${t.checked.forms} forms, ${t.checked.focus} keyboard stops)` : '') : 'did not run'}${must.length ? '\n' + must.map((i) => `  - ${i.page} (${i.view}): ${i.what}`).join('\n') : ''}${fixed ? '\n- Repairs: ' + fixed : ''}\n\nPlaceholders and launch steps: clients/${r.dir}/notes.md`;
+  say(`## Build site — ${r.dir}\n\n${text}`);
+  log(`[${t0}] /build-site ${r.dir} — ${ok ? 'built, design, content and site test PASS' : 'built, NOT passed'} (${r.pages} pages, ${r.placeholders} placeholders)`);
+  return text;
+}
+
 // The owner pasted a Fiverr message into the app: same steps as the email check, all on the free local model.
 async function fiverrPaste(m) {
   A.setContext({ job: ctx.job }); const F = require('./fiverr'), line = await F.handle({ kind: 'message', name: '', user: m.user, text: m.text.slice(0, 4000) }, new Date().toISOString());
@@ -401,13 +428,13 @@ async function fiverrPaste(m) {
 function runPipeline(name, arg, { settings, onStart } = {}) {
   const id = 'J' + Date.now().toString(36);
   const brainLabel = `free local (${settings.localModel})`;
-  const text = name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' ? `/${name} ${arg}` : '/qualify all';
+  const text = name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' || name === 'build-site' ? `/${name} ${arg}` : '/qualify all';
   ctx = { job: id, stopped: false };
   const job = { id, text, started: Date.now(), brain: 'local', brainLabel, child: { stop: () => { ctx.stopped = true; } } };
   J.appendEvent({ ev: 'job', state: 'started', job: id, text, brain: brainLabel });
   J.appendEvent({ ev: 'msg', from: 'owner', to: 'office-manager', text });
   if (onStart) onStart(job);
-  const work = name === 'fiverr' ? fiverrPaste(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
+  const work = name === 'fiverr' ? fiverrPaste(arg) : name === 'build-site' ? buildSiteJob(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
   return work.then((result) => ({ ok: true, result }), (e) => ({ ok: false, result: String(e && e.stack || e) })).then(({ ok, result }) => {
     J.appendEvent({ ev: 'idle', agent: 'office-manager' });
     J.appendEvent({ ev: 'job', state: ctx.stopped ? 'stopped' : ok ? 'finished' : 'failed', job: id, brain: brainLabel, text: result, cost: 0, secs: Math.round((Date.now() - job.started) / 1000) });
@@ -416,4 +443,4 @@ function runPipeline(name, arg, { settings, onStart } = {}) {
   });
 }
 
-module.exports = { runPipeline, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };
+module.exports = { runPipeline, buildSiteJob, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };

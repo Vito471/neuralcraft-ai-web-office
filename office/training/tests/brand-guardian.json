@@ -1,0 +1,42 @@
+[
+ {
+  "id": "ok-blog",
+  "input": "New on the {{STUDIO}} blog: how we keep small business sites fast. Pay by PayPal, Wise or a card payment link.",
+  "want": []
+ },
+ {
+  "id": "ai",
+  "input": "{{STUDIO}} uses AI assistants like ChatGPT to build your site in hours!",
+  "want": [
+   "ai-mention"
+  ]
+ },
+ {
+  "id": "hype-claims",
+  "input": "Trusted by 200+ happy clients over 10 years, {{STUDIO}} is the world-class web studio.",
+  "want": [
+   "fake-claim",
+   "hype"
+  ]
+ },
+ {
+  "id": "address-stripe",
+  "input": "Visit our office in Berlin, or pay securely with Stripe. — {{STUDIO}}",
+  "want": [
+   "address",
+   "stripe"
+  ]
+ },
+ {
+  "id": "misspelled",
+  "input": "Quirky Pixel Works is taking two new website projects this month.",
+  "want": [
+   "wrong-name"
+  ]
+ },
+ {
+  "id": "honest-new",
+  "input": "{{STUDIO}} is a new studio, so we have no reviews yet. We would rather show you a free demo of your homepage than promise results.",
+  "want": []
+ }
+]

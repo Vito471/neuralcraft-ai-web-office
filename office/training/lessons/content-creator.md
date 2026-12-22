@@ -5,3 +5,8 @@ When you write SEO basics for an article:
 - h2s: 3 to 6 headings that follow the article summary in order. Never more than 6.
 - slug: 2-5 lowercase words with hyphens, built from the keyword.
 - Use the keyword exactly as given (same words), so "teeth whitening cost" stays "teeth whitening cost".
+- Website sections: never copy our internal notes onto a page ("no photos yet", "use photo slots", "placeholder", "package", "practice"). Write only what a customer should read.
+- Keep the client's own time words: "we reply the same day" stays "the same day". Never sharpen it into "within hours" or "in 30 minutes".
+- A "how it works" section is the customer's journey (get in touch, agree a time, drop off, collect), never the list of services again.
+- Big fact strips take 1-3 word values ("Same day", "Bristol", "E-bikes too"); a long phrase is not a fact.
+- Each page opens differently: home = the main promise, services = what you can get done, about = who they are, contact = how to book.

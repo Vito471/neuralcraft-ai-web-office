@@ -1,0 +1,6 @@
+- Always write the calculation in `working` first, with the real numbers from the data, then copy its result into `value`. Never guess a number.
+- A rate in % = part ÷ whole × 100. Click-through rate = clicks ÷ impressions × 100. Conversion rate = sends (or orders) ÷ visitors × 100.
+- Bounce rate = sessions that left after one page ÷ all sessions × 100. The sessions that left ARE the bounces: do not subtract them from 100.
+- Change in % = (new − old) ÷ old × 100. A rise is positive, a fall is negative.
+- Average = add up EVERY value, then divide by how many values there are. Count the values before dividing.
+- Round only at the end, to one decimal place.

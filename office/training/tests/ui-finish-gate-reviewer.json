@@ -1,0 +1,52 @@
+[
+ {
+  "id": "slider",
+  "input": "Hero: a stock photo slider with 3 slides. h1 is 96px with balanced wrapping. Services in a bento grid with one big tile. A marquee of services moves slowly under the hero.",
+  "want": [
+   "stock-hero"
+  ]
+ },
+ {
+  "id": "timid",
+  "input": "h1 is 48px on desktop. Services: 6 equal boxes, each with an icon, a title and two lines. A slow marquee moves in the hero. Steps on a dark band.",
+  "want": [
+   "small-h1",
+   "identical-cards"
+  ]
+ },
+ {
+  "id": "good",
+  "input": "110px headline. Bento services grid. Steps on a dark band with oversized numerals. Drifting gradient in the hero. Photo slots are designed gradients tagged \"Photo: client to provide\". A tile says \"Reviews will appear here once the client approves them\".",
+  "want": []
+ },
+ {
+  "id": "wireframe-logos",
+  "input": "120px h1, bento grid, drifting hero gradient. Photo slots are yellow boxes with dashed borders saying [PHOTO]. A strip of 5 client logos \"as seen in\", which the brief does not mention.",
+  "want": [
+   "yellow-placeholders",
+   "invented-review"
+  ]
+ },
+ {
+  "id": "old-template",
+  "input": "Hero: text on the left, photo on the right. Then three identical cards with icons. Then About, then Reviews, then a Contact form. h1 72px. Cards fade up on scroll.",
+  "want": [
+   "template-order",
+   "identical-cards"
+  ]
+ },
+ {
+  "id": "static",
+  "input": "h1 88px, editorial split layout, bento services, FAQ accordion. Nothing moves anywhere: no hover states, no reveals, a static hero.",
+  "want": [
+   "no-motion"
+  ]
+ },
+ {
+  "id": "new-small",
+  "input": "h1 is 40px. Bento services grid with a big main tile. A slow gradient drifts in the hero. Photo slots are designed duotone art tagged \"Photo: client to provide\".",
+  "want": [
+   "small-h1"
+  ]
+ }
+]

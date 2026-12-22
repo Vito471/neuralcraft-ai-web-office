@@ -1,0 +1,34 @@
+[
+ {
+  "id": "gig",
+  "input": "New offer: a quick website fix from $20. One broken link, button, image or phone layout fixed on one page, in 2 days.",
+  "must": [
+   "20",
+   "fix"
+  ]
+ },
+ {
+  "id": "demo",
+  "input": "The studio is new. Free homepage demos for small businesses this month.",
+  "must": [
+   "demo"
+  ]
+ },
+ {
+  "id": "bakery",
+  "input": "Practice project finished: a bakery website that loads fast on phones.",
+  "must": [
+   "bakery"
+  ],
+  "mustNot": [
+   "client"
+  ]
+ },
+ {
+  "id": "fast",
+  "input": "We build sites with plain HTML and CSS, no page builders, so they stay fast.",
+  "must": [
+   "fast"
+  ]
+ }
+]

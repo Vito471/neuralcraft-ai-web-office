@@ -1,0 +1,67 @@
+[
+ {
+  "id": "bikes-4",
+  "input": "# Brief — Spoke & Chain bike repair (P-20261222-01) — PRACTICE PROJECT\n\n\n## Lead\n- Source: practice (build test, set up by the office manager)\n- Found: 2026-12-22\n- Contact email: workshop@spokeandchain.test\n- Area served: Bristol, UK\n\n## Their words\n\"We're a two-person bike workshop near the harbour. We fix road bikes, commuter bikes and e-bikes, and we do a while-you-wait puncture repair. People ring us all day asking what a service includes and when we're open. We want a proper website that answers that, and a form so people can book a service.\"\n\n## Business snapshot\n- What they do: full service, quick safety check, puncture repair while you wait, e-bike servicing, wheel truing, fitting parts the customer brings.\n- Customers: commuters, weekend riders, students, delivery riders on e-bikes.\n- How booking works: the customer sends the form, the workshop replies the same day to agree a drop-off time.\n- Current web presence: none.\n\n## Need\n- Package: Business, 4 pages.\n- Pages: Home, Services, About, Contact (booking form).\n- Must-have: what each service includes, opening hours, a booking form.\n\n## Opening hours\n- Monday to Friday: 8:00–18:00\n- Saturday: 9:00–16:00\n- Sunday: closed\n\n## Content\n- No photos yet; use designed photo slots.\n- No prices on the site (the workshop quotes after seeing the bike).\n",
+  "expect": {
+   "pages": 4,
+   "must": [
+    "contact",
+    "hours",
+    "services"
+   ],
+   "idea": "bike|wheel|chain|spoke|workshop|repair|harbour|cycl|ride"
+  }
+ },
+ {
+  "id": "bakery-1",
+  "input": "# Crumb & Kiln bakery, Leeds\nOne-page site. Show menu highlights, opening hours and a wholesale enquiry form for cafés. Wood-fired oven, sourdough and pastries.",
+  "expect": {
+   "pages": 1,
+   "must": [
+    "hours",
+    "contact"
+   ],
+   "idea": "bread|bak|oven|flour|dough|crust|kiln|fire|sourdough"
+  }
+ },
+ {
+  "id": "plumber-3",
+  "input": "# Northgate Plumbing, Manchester\nPages: Home, Services, Contact (3 pages). Emergency plumber: boilers, leaks, bathrooms. Customers always worry about the cost and how fast someone can come out.",
+  "expect": {
+   "pages": 3,
+   "must": [
+    "services",
+    "faq",
+    "contact"
+   ],
+   "idea": "pipe|plumb|water|leak|copper|tap|boiler|wrench"
+  }
+ },
+ {
+  "id": "photo-2",
+  "input": "# Studio Lumen, wedding photographer, Lisbon\n2 pages: Home and Contact. Wants to show galleries of weddings (the photos come later) and an enquiry form.",
+  "expect": {
+   "pages": 2,
+   "must": [
+    "gallery",
+    "contact"
+   ],
+   "idea": "photo|light|lens|wedding|frame|camera|shutter"
+  }
+ },
+ {
+  "id": "law-3",
+  "input": "# Brooklyn tenant and family law firm\n3 pages: Home, Services, Contact. Plain and trustworthy. No photos of the team yet and no reviews yet.",
+  "expect": {
+   "pages": 3,
+   "must": [
+    "services",
+    "contact"
+   ],
+   "mustNot": [
+    "gallery"
+   ],
+   "idea": "law|tenant|famil|brooklyn|court|justice|brownstone|legal|stoop|home"
+  }
+ }
+]

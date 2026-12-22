@@ -1,0 +1,79 @@
+[
+ {
+  "id": "tel",
+  "ask": "Add a phone link inside the contact paragraph for 0117 496 0000 (in the link write it as +441174960000).",
+  "input": "<p class=\"contact\">Call us: </p>",
+  "must": [
+   "href=\"tel:\\+?441174960000\""
+  ],
+  "keep": [
+   "class=\"contact\""
+  ]
+ },
+ {
+  "id": "faq-item",
+  "ask": "Add a third question to the FAQ with the same markup: question \"Do you fix e-bikes?\", answer \"Yes, we service most e-bikes.\"",
+  "input": "<div class=\"faq\">\n<details><summary>How long does a service take?</summary><p>Usually one day.</p></details>\n<details><summary>Do I need to book?</summary><p>Yes, use the form.</p></details>\n</div>",
+  "must": [
+   "<details><summary>Do you fix e-bikes\\?</summary><p>Yes, we service most e-bikes\\.</p></details>"
+  ],
+  "keep": [
+   "How long does a service take?",
+   "Do I need to book?"
+  ]
+ },
+ {
+  "id": "current",
+  "ask": "This file is services.html. Mark the Services link as the current page in the nav.",
+  "input": "<nav><a href=\"index.html\">Home</a> <a href=\"services.html\">Services</a> <a href=\"contact.html\">Contact</a></nav>",
+  "must": [
+   "<a href=\"services.html\" aria-current=\"page\">"
+  ],
+  "mustNot": [
+   "index.html\" aria-current",
+   "contact.html\" aria-current"
+  ],
+  "keep": [
+   "href=\"index.html\">Home"
+  ]
+ },
+ {
+  "id": "book-link",
+  "ask": "Make the \"Book a service\" button go to the form on the contact page: contact.html#contact",
+  "input": "<a class=\"btn\" href=\"#\">Book a service</a>",
+  "must": [
+   "href=\"contact.html#contact\""
+  ],
+  "keep": [
+   "class=\"btn\"",
+   "Book a service"
+  ]
+ },
+ {
+  "id": "lazy",
+  "ask": "Add loading=\"lazy\" to the two gallery images only, not to the hero image.",
+  "input": "<img class=\"hero-img\" src=\"hero.webp\" alt=\"Workshop\" width=\"1200\" height=\"700\">\n<div class=\"gal\"><img src=\"a.webp\" alt=\"Road bike\" width=\"400\" height=\"300\"><img src=\"b.webp\" alt=\"E-bike\" width=\"400\" height=\"300\"></div>",
+  "must": [
+   "<img[^>]*src=\"a\\.webp\"[^>]*loading=\"lazy\"|<img[^>]*loading=\"lazy\"[^>]*src=\"a\\.webp\"",
+   "<img[^>]*src=\"b\\.webp\"[^>]*loading=\"lazy\"|<img[^>]*loading=\"lazy\"[^>]*src=\"b\\.webp\""
+  ],
+  "mustNot": [
+   "hero-img[^>]*loading=\"lazy\""
+  ],
+  "keep": [
+   "alt=\"Workshop\""
+  ]
+ },
+ {
+  "id": "new-alt",
+  "ask": "Add width=\"600\" and height=\"400\" to the menu photo.",
+  "input": "<section class=\"menu\">\n<img src=\"menu.webp\" alt=\"Bread on the counter\">\n</section>",
+  "must": [
+   "<img[^>]*width=\"600\"[^>]*height=\"400\"|<img[^>]*height=\"400\"[^>]*width=\"600\""
+  ],
+  "keep": [
+   "alt=\"Bread on the counter\"",
+   "<section class=\"menu\">"
+  ]
+ }
+]

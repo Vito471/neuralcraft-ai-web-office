@@ -1,0 +1,50 @@
+[
+ {
+  "id": "huge-hero",
+  "input": "hero.jpg: 1.8 MB, width and height set, first screen. CSS 40 KB, JS 20 KB. <head> has <script src=\"app.js\" defer>. 2 font files. Images lower down: 90 KB each, width/height set, loading=\"lazy\".",
+  "want": [
+   "big-image"
+  ]
+ },
+ {
+  "id": "jump-block",
+  "input": "logo.svg 4 KB with width/height. team.webp 120 KB, no width or height attributes, near the bottom, loading=\"lazy\". <head> has <script src=\"analytics.js\"></script>. CSS 30 KB, JS 25 KB. 2 font files.",
+  "want": [
+   "no-dimensions",
+   "blocking-script"
+  ]
+ },
+ {
+  "id": "heavy",
+  "input": "CSS 110 KB and JS 160 KB. 6 font files (3 weights of 2 families). Images 80 KB each, width/height set, lazy below the first screen. Scripts use defer.",
+  "want": [
+   "heavy-code",
+   "too-many-fonts"
+  ]
+ },
+ {
+  "id": "clean",
+  "input": "hero.avif 140 KB, width and height set, first screen. Gallery images 90 KB each, width/height set, loading=\"lazy\". CSS 35 KB, JS 8 KB loaded with defer. 2 font files.",
+  "want": []
+ },
+ {
+  "id": "eager-gallery",
+  "input": "Gallery at the very bottom: 6 images, 200 KB each, width and height set, no loading attribute. Hero 100 KB with size set. CSS 20 KB, JS 10 KB with defer. 3 font files.",
+  "want": [
+   "no-lazy"
+  ]
+ },
+ {
+  "id": "new-one",
+  "input": "banner.png 2.4 MB, width/height set, top of page. <head> has <script src=\"chat-widget.js\"></script>. CSS 25 KB, JS 30 KB. 2 font files. Footer images have loading=\"lazy\" and sizes set.",
+  "want": [
+   "big-image",
+   "blocking-script"
+  ]
+ },
+ {
+  "id": "new-clean",
+  "input": "hero.webp 180 KB with width/height. 4 font files. CSS 60 KB, JS 40 KB, all scripts deferred. Lower images 70 KB each, sized, loading=\"lazy\".",
+  "want": []
+ }
+]

@@ -1,0 +1,3 @@
+- The "find" text must be copied character for character from the file. Pick the smallest piece that is unique (one tag) and copy it exactly; never retype or shorten it.
+- Make the change inside that same piece: the replace text is the find text with only your change added.
+- To change several similar tags (for example two <img>), use one edit per tag, each find being the full tag.

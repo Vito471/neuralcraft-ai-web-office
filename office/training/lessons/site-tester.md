@@ -1,0 +1,3 @@
+- A link that opens file:///… (a path on the computer) is a broken link, even if a page shows up on your own machine.
+- Text whose colour is within a few steps of its background (for example #2b2b2b on #2e2e2e) is unreadable: always report it.
+- Read every line of your log; one line can hold two problems.

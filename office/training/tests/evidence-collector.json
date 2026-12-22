@@ -1,0 +1,50 @@
+[
+ {
+  "id": "solid",
+  "input": "Site has a contact form.\nDesktop 1440: home checked, screenshot qa/home-1440.png. Phone 375: qa/home-375.png. Contact form sent, thank-you page shown: qa/form-sent.png. All links open (qa/links.txt). Verdict: PASS.",
+  "want": []
+ },
+ {
+  "id": "hand-wave",
+  "input": "Site has a contact form.\nEverything looks good. Menu works fine. Verdict: PASS.",
+  "want": [
+   "no-screenshot",
+   "mobile-untested",
+   "vague",
+   "forms-untested"
+  ]
+ },
+ {
+  "id": "pass-with-404",
+  "input": "Site has a contact form.\nDesktop 1440: qa/d.png. Phone 375: qa/m.png. Form sent, thank-you shown: qa/form.png. Failures: footer link to privacy.html returns 404. Verdict: PASS, done.",
+  "want": [
+   "pass-despite-fail"
+  ]
+ },
+ {
+  "id": "no-phone",
+  "input": "Site has a contact form.\nDesktop 1440 checked: qa/desk.png. Gallery and buttons checked: qa/buttons.png. Contact form sent and thank-you shown: qa/form.png. Verdict: PASS.",
+  "want": [
+   "mobile-untested"
+  ]
+ },
+ {
+  "id": "form-skipped",
+  "input": "Site has a booking form.\nDesktop 1440: qa/a.png. Phone 375: qa/b.png. All 14 links open (qa/links.txt). Verdict: PASS.",
+  "want": [
+   "forms-untested"
+  ]
+ },
+ {
+  "id": "new-good",
+  "input": "Site has a quote form.\nDesktop 1440: qa/home-d.png, qa/services-d.png. Phone 375: qa/home-m.png. Quote form sent, thank-you message shown: qa/quote-sent.png. Verdict: PASS.",
+  "want": []
+ },
+ {
+  "id": "new-fail-pass",
+  "input": "Site has no form.\nDesktop 1440: qa/d1.png. Phone 375: qa/m1.png. Failures: hero image missing on phone (qa/m1.png). Verdict: done.",
+  "want": [
+   "pass-despite-fail"
+  ]
+ }
+]

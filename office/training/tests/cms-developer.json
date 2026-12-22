@@ -1,0 +1,32 @@
+[
+ {
+  "id": "plumber",
+  "input": "Plumber wants a 4-page site. They said: \"You update it for us when needed, maybe twice a year.\"",
+  "want": "static"
+ },
+ {
+  "id": "restaurant",
+  "input": "Restaurant changes its menu and events every week and wants to edit them themselves. They agreed to pay for hosting.",
+  "want": "wordpress"
+ },
+ {
+  "id": "shop",
+  "input": "Clothing shop wants 200 products with a cart and card payments online.",
+  "want": "decline"
+ },
+ {
+  "id": "yoga-blog",
+  "input": "Yoga teacher writes new blog articles every week herself and needs a blog she can edit. Fine with paying for hosting.",
+  "want": "wordpress"
+ },
+ {
+  "id": "gym-members",
+  "input": "Gym wants a members area with logins, and members pay monthly online.",
+  "want": "decline"
+ },
+ {
+  "id": "portfolio",
+  "input": "One-page portfolio for a photographer. The content rarely changes and they do not want to pay hosting fees.",
+  "want": "static"
+ }
+]
