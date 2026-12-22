@@ -41,7 +41,7 @@ The server closes itself 10 minutes after you close the window, unless a job is 
 | When | Button or command | What happens | What you do |
 |---|---|---|---|
 | Morning | **Find leads**, then **Qualify new** | New leads are found and scored | Look at the Pipeline |
-| | **Office report** (`/office`) | What is waiting on you | Take the numbers from the Pipeline tab: the free model can get them wrong |
+| | **Office report** (`/office`) | Leads per stage, what waits on you, the next commands and open invoices, counted from your records (works without Ollama) | Work through "Waiting on you" |
 | Good lead | **Build demo** (`/demo L-...`) | A free demo homepage | Preview it, put it online, paste the link back |
 | | `/outreach L-...` or **Draft proposal** | A first reply or a proposal | **You** read, edit and send it |
 | Client replies | Paste the reply into the command box | The lead is updated, an answer drafted | Send the answer |

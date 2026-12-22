@@ -141,7 +141,7 @@ checkOllama();
 setInterval(checkOllama, 60000);
 function startJob(payload) {
   if (job) return { error: 'A job is already running. Stop it or wait for it to finish.' };
-  const settings = J.getSettings(), text = J.jobText(payload), codeOnly = /^\/(test-site|security|live-check)\s/.test(text || ''); // these need no AI at all
+  const settings = J.getSettings(), text = J.jobText(payload), codeOnly = /^\/(test-site|security|live-check)\s/.test(text || '') || (settings.brain === 'local' && text === '/office'); // these need no AI at all
   if (!codeOnly && settings.brain === 'claude' && !cli.loggedIn) return { error: 'Claude is not signed in. Run "claude auth login" once in a terminal, or switch the brain to Free local.' };
   if (!codeOnly && settings.brain === 'local' && !ollama.running) return { error: 'Ollama is not running. Start the Ollama app (it is in your Start menu), then try again.' };
   if (!codeOnly && settings.brain === 'local' && !ollama.models.includes(settings.localModel)) return { error: `The local model "${settings.localModel}" is missing. Run: ollama create office-brain -f office/models/office-brain.Modelfile` };

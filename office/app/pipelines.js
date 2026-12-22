@@ -453,6 +453,15 @@ async function buildSiteJob(id) {
   return text;
 }
 
+// ---------- Office report: code only, so every number is counted and nothing is guessed (see report.js) ----------
+async function officeReport() {
+  A.setContext({ job: ctx.job }); A.step('project-shepherd', 'Counting the pipeline, the invoices and what waits on you');
+  const r = require('./report').build({ root: ROOT, leads: readLeads().rows });
+  A.reply('project-shepherd', 'office-manager', `Counted ${r.total} leads: ${r.you.length} thing(s) wait on the owner, ${r.office.length} for the office, ${r.open.length} unpaid invoice(s).`); say(r.text);
+  log(`${stamp()} /office — ${r.total} leads, ${r.you.length} waiting on the owner, ${r.open.length} unpaid invoice(s)`);
+  return `${r.total} leads, ${r.you.length} waiting on you, ${r.open.length} unpaid invoice(s). The full report is in the conversation; in a terminal: node office/app/report.js`;
+}
+
 // The owner pasted a Fiverr message into the app: same steps as the email check, all on the free local model.
 async function fiverrPaste(m) {
   A.setContext({ job: ctx.job }); const F = require('./fiverr'), line = await F.handle({ kind: 'message', name: '', user: m.user, text: m.text.slice(0, 4000) }, new Date().toISOString());
@@ -463,13 +472,13 @@ async function fiverrPaste(m) {
 function runPipeline(name, arg, { settings, onStart } = {}) {
   const id = 'J' + Date.now().toString(36);
   const brainLabel = `free local (${settings.localModel})`;
-  const text = name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' || name === 'build-site' || name === 'security' ? `/${name} ${arg}` : name === 'live-check' ? `/live-check ${arg.id} ${arg.url}`.trim() : false ? `/${name} ${arg}` : '/qualify all';
+  const text = name === 'office' ? '/office' : name === 'find-leads' ? `/find-leads ${arg || ''}`.trim() : name === 'daily' ? 'Daily: find leads, then qualify' : name === 'outreach' ? `/outreach ${arg}` : name === 'fiverr' ? `Fiverr message from @${arg.user}` : name === 'test-site' || name === 'fix-site' || name === 'build-site' || name === 'security' ? `/${name} ${arg}` : name === 'live-check' ? `/live-check ${arg.id} ${arg.url}`.trim() : false ? `/${name} ${arg}` : '/qualify all';
   ctx = { job: id, stopped: false };
   const job = { id, text, started: Date.now(), brain: 'local', brainLabel, child: { stop: () => { ctx.stopped = true; } } };
   J.appendEvent({ ev: 'job', state: 'started', job: id, text, brain: brainLabel });
   J.appendEvent({ ev: 'msg', from: 'owner', to: 'office-manager', text });
   if (onStart) onStart(job);
-  const work = name === 'fiverr' ? fiverrPaste(arg) : name === 'build-site' ? buildSiteJob(arg) : name === 'security' ? securityJob(arg) : name === 'live-check' ? liveJob(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
+  const work = name === 'office' ? officeReport() : name === 'fiverr' ? fiverrPaste(arg) : name === 'build-site' ? buildSiteJob(arg) : name === 'security' ? securityJob(arg) : name === 'live-check' ? liveJob(arg) : name === 'test-site' ? testSite(arg) : name === 'fix-site' ? fixSite(arg) : name === 'outreach' ? draftOutreach(arg) : name === 'find-leads' ? findLeads(arg) : name === 'daily' ? findLeads('').then((a) => qualify().then((b) => a + ' ' + b)) : qualify();
   return work.then((result) => ({ ok: true, result }), (e) => ({ ok: false, result: String(e && e.stack || e) })).then(({ ok, result }) => {
     J.appendEvent({ ev: 'idle', agent: 'office-manager' });
     J.appendEvent({ ev: 'job', state: ctx.stopped ? 'stopped' : ok ? 'finished' : 'failed', job: id, brain: brainLabel, text: result, cost: 0, secs: Math.round((Date.now() - job.started) / 1000) });
@@ -478,4 +487,4 @@ function runPipeline(name, arg, { settings, onStart } = {}) {
   });
 }
 
-module.exports = { runPipeline, securityJob, liveJob, buildSiteJob, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };
+module.exports = { runPipeline, officeReport, securityJob, liveJob, buildSiteJob, testSite, fixSite, draftOutreach, findLeads, qualify, readLeads, writeLeads, parseCsv, cityResults, readPost, SPAM };

@@ -127,6 +127,7 @@ function runJob(text, { settings = getSettings(), onStart, chat = true } = {}) {
     let m;
     if ((m = /^\/find-leads\b\s*([\s\S]*)$/.exec(t)) && !/\n/.test(t)) return P.runPipeline('find-leads', m[1], { settings, onStart });
     if (/^\/qualify( all)?$/.test(t)) return P.runPipeline('qualify', '', { settings, onStart });
+    if (t === '/office') return P.runPipeline('office', '', { settings, onStart }); // code counts, so the numbers are right
     if (t === 'DAILY') return P.runPipeline('daily', '', { settings, onStart });
     if ((m = /^\/outreach\s+(L-[\w-]+)$/.exec(t))) return P.runPipeline('outreach', m[1], { settings, onStart });
   }

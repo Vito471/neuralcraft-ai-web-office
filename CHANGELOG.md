@@ -2,6 +2,13 @@
 
 All notable changes to the AI Web Office. Dates are in YYYY-MM-DD.
 
+## Unreleased
+
+Fixed
+- **Office report** (`/office`) in free mode: the local model could make up the numbers. Code now counts everything from the
+  lead tracker, the log and the invoice files. It takes about a second and works without the local model.
+  In a terminal: `node office/app/report.js`.
+
 ## 0.3.0 — 2026-12-22
 
 **Security: please update from 0.2.0 or older.** In those versions a harmful page opened in the website preview could
